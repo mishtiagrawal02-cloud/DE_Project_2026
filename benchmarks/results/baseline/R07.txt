@@ -1,0 +1,105 @@
+=== R07 run 1 ===
+Gather Merge  (cost=6888.21..6888.78 rows=5 width=33) (actual time=7.522..8.505 rows=9 loops=1)
+  Workers Planned: 1
+  Workers Launched: 1
+  Buffers: shared hit=2800
+  ->  Sort  (cost=5888.20..5888.21 rows=5 width=33) (actual time=6.581..6.581 rows=4 loops=2)
+        Sort Key: ((f.follower_id IS NOT NULL)) DESC, l.created_at DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=2800
+        Worker 0:  Sort Method: quicksort  Memory: 25kB
+        ->  Merge Left Join  (cost=5865.90..5888.14 rows=5 width=33) (actual time=6.563..6.564 rows=4 loops=2)
+              Merge Cond: (l.user_id = f.followee_id)
+              Buffers: shared hit=2784
+              ->  Sort  (cost=5865.48..5865.49 rows=5 width=32) (actual time=6.386..6.386 rows=4 loops=2)
+                    Sort Key: l.user_id
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=2769
+                    Worker 0:  Sort Method: quicksort  Memory: 25kB
+                    ->  Nested Loop  (cost=0.29..5865.42 rows=5 width=32) (actual time=2.355..6.378 rows=4 loops=2)
+                          Buffers: shared hit=2764
+                          ->  Parallel Seq Scan on likes l  (cost=0.00..5823.90 rows=5 width=16) (actual time=2.344..6.349 rows=4 loops=2)
+                                Filter: (post_id = 59689)
+                                Rows Removed by Filter: 209972
+                                Buffers: shared hit=2736
+                          ->  Index Scan using users_pkey on users u  (cost=0.29..8.30 rows=1 width=24) (actual time=0.005..0.005 rows=1 loops=9)
+                                Index Cond: (user_id = l.user_id)
+                                Buffers: shared hit=28
+              ->  Index Scan using follows_pkey on follows f  (cost=0.42..22.60 rows=9 width=16) (actual time=0.027..0.028 rows=14 loops=2)
+                    Index Cond: (follower_id = 1042)
+                    Filter: ((status)::text = 'ACCEPTED'::text)
+                    Buffers: shared hit=15
+Planning:
+  Buffers: shared hit=297
+Planning Time: 0.505 ms
+Execution Time: 8.539 ms
+=== R07 run 2 ===
+Gather Merge  (cost=6888.21..6888.78 rows=5 width=33) (actual time=8.560..9.571 rows=9 loops=1)
+  Workers Planned: 1
+  Workers Launched: 1
+  Buffers: shared hit=2800
+  ->  Sort  (cost=5888.20..5888.21 rows=5 width=33) (actual time=7.224..7.224 rows=4 loops=2)
+        Sort Key: ((f.follower_id IS NOT NULL)) DESC, l.created_at DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=2800
+        Worker 0:  Sort Method: quicksort  Memory: 25kB
+        ->  Merge Left Join  (cost=5865.90..5888.14 rows=5 width=33) (actual time=7.211..7.212 rows=4 loops=2)
+              Merge Cond: (l.user_id = f.followee_id)
+              Buffers: shared hit=2784
+              ->  Sort  (cost=5865.48..5865.49 rows=5 width=32) (actual time=7.179..7.180 rows=4 loops=2)
+                    Sort Key: l.user_id
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=2769
+                    Worker 0:  Sort Method: quicksort  Memory: 25kB
+                    ->  Nested Loop  (cost=0.29..5865.42 rows=5 width=32) (actual time=2.735..7.171 rows=4 loops=2)
+                          Buffers: shared hit=2764
+                          ->  Parallel Seq Scan on likes l  (cost=0.00..5823.90 rows=5 width=16) (actual time=2.701..7.117 rows=4 loops=2)
+                                Filter: (post_id = 59689)
+                                Rows Removed by Filter: 209972
+                                Buffers: shared hit=2736
+                          ->  Index Scan using users_pkey on users u  (cost=0.29..8.30 rows=1 width=24) (actual time=0.011..0.011 rows=1 loops=9)
+                                Index Cond: (user_id = l.user_id)
+                                Buffers: shared hit=28
+              ->  Index Scan using follows_pkey on follows f  (cost=0.42..22.60 rows=9 width=16) (actual time=0.025..0.027 rows=14 loops=2)
+                    Index Cond: (follower_id = 1042)
+                    Filter: ((status)::text = 'ACCEPTED'::text)
+                    Buffers: shared hit=15
+Planning:
+  Buffers: shared hit=297
+Planning Time: 0.601 ms
+Execution Time: 9.604 ms
+=== R07 run 3 ===
+Gather Merge  (cost=6888.21..6888.78 rows=5 width=33) (actual time=10.369..11.448 rows=9 loops=1)
+  Workers Planned: 1
+  Workers Launched: 1
+  Buffers: shared hit=2791
+  ->  Sort  (cost=5888.20..5888.21 rows=5 width=33) (actual time=9.106..9.107 rows=4 loops=2)
+        Sort Key: ((f.follower_id IS NOT NULL)) DESC, l.created_at DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=2791
+        Worker 0:  Sort Method: quicksort  Memory: 25kB
+        ->  Merge Left Join  (cost=5865.90..5888.14 rows=5 width=33) (actual time=9.088..9.090 rows=4 loops=2)
+              Merge Cond: (l.user_id = f.followee_id)
+              Buffers: shared hit=2775
+              ->  Sort  (cost=5865.48..5865.49 rows=5 width=32) (actual time=9.063..9.064 rows=4 loops=2)
+                    Sort Key: l.user_id
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=2768
+                    Worker 0:  Sort Method: quicksort  Memory: 25kB
+                    ->  Nested Loop  (cost=0.29..5865.42 rows=5 width=32) (actual time=4.335..9.053 rows=4 loops=2)
+                          Buffers: shared hit=2763
+                          ->  Parallel Seq Scan on likes l  (cost=0.00..5823.90 rows=5 width=16) (actual time=4.331..9.021 rows=4 loops=2)
+                                Filter: (post_id = 59689)
+                                Rows Removed by Filter: 209972
+                                Buffers: shared hit=2736
+                          ->  Index Scan using users_pkey on users u  (cost=0.29..8.30 rows=1 width=24) (actual time=0.006..0.006 rows=1 loops=9)
+                                Index Cond: (user_id = l.user_id)
+                                Buffers: shared hit=27
+              ->  Index Scan using follows_pkey on follows f  (cost=0.42..22.60 rows=9 width=16) (actual time=0.037..0.038 rows=14 loops=1)
+                    Index Cond: (follower_id = 1042)
+                    Filter: ((status)::text = 'ACCEPTED'::text)
+                    Buffers: shared hit=7
+Planning:
+  Buffers: shared hit=297
+Planning Time: 0.621 ms
+Execution Time: 11.502 ms

@@ -1,0 +1,45 @@
+=== R22 run 1 ===
+Limit  (cost=3234.29..3234.35 rows=25 width=48) (actual time=11.233..11.236 rows=25 loops=1)
+  Buffers: shared hit=1555
+  ->  Sort  (cost=3230.54..3238.25 rows=3085 width=48) (actual time=11.141..11.207 rows=1525 loops=1)
+        Sort Key: created_at DESC
+        Sort Method: quicksort  Memory: 394kB
+        Buffers: shared hit=1555
+        ->  Seq Scan on comments  (cost=0.00..3052.00 rows=3085 width=48) (actual time=0.010..10.244 rows=3046 loops=1)
+              Filter: is_hidden
+              Rows Removed by Filter: 146954
+              Buffers: shared hit=1552
+Planning:
+  Buffers: shared hit=119
+Planning Time: 0.535 ms
+Execution Time: 11.261 ms
+=== R22 run 2 ===
+Limit  (cost=3234.29..3234.35 rows=25 width=48) (actual time=6.875..6.877 rows=25 loops=1)
+  Buffers: shared hit=1555
+  ->  Sort  (cost=3230.54..3238.25 rows=3085 width=48) (actual time=6.794..6.848 rows=1525 loops=1)
+        Sort Key: created_at DESC
+        Sort Method: quicksort  Memory: 394kB
+        Buffers: shared hit=1555
+        ->  Seq Scan on comments  (cost=0.00..3052.00 rows=3085 width=48) (actual time=0.003..6.299 rows=3046 loops=1)
+              Filter: is_hidden
+              Rows Removed by Filter: 146954
+              Buffers: shared hit=1552
+Planning:
+  Buffers: shared hit=119
+Planning Time: 0.209 ms
+Execution Time: 6.890 ms
+=== R22 run 3 ===
+Limit  (cost=3234.29..3234.35 rows=25 width=48) (actual time=9.675..9.679 rows=25 loops=1)
+  Buffers: shared hit=1555
+  ->  Sort  (cost=3230.54..3238.25 rows=3085 width=48) (actual time=9.591..9.648 rows=1525 loops=1)
+        Sort Key: created_at DESC
+        Sort Method: quicksort  Memory: 394kB
+        Buffers: shared hit=1555
+        ->  Seq Scan on comments  (cost=0.00..3052.00 rows=3085 width=48) (actual time=0.010..9.033 rows=3046 loops=1)
+              Filter: is_hidden
+              Rows Removed by Filter: 146954
+              Buffers: shared hit=1552
+Planning:
+  Buffers: shared hit=119
+Planning Time: 0.526 ms
+Execution Time: 9.702 ms

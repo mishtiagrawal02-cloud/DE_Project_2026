@@ -1,0 +1,57 @@
+=== R24 run 1 ===
+Limit  (cost=986.41..986.46 rows=20 width=24) (actual time=7.246..7.251 rows=20 loops=1)
+  Buffers: shared hit=395
+  ->  Sort  (cost=986.41..991.73 rows=2128 width=24) (actual time=7.244..7.247 rows=20 loops=1)
+        Sort Key: (sum(view_count)) DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=395
+        ->  HashAggregate  (cost=908.51..929.79 rows=2128 width=24) (actual time=6.275..6.867 rows=2019 loops=1)
+              Group Key: user_id
+              Batches: 1  Memory Usage: 369kB
+              Buffers: shared hit=392
+              ->  Seq Scan on stories  (cost=0.00..892.00 rows=2201 width=12) (actual time=4.706..5.184 rows=2197 loops=1)
+                    Filter: (created_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                    Rows Removed by Filter: 37803
+                    Buffers: shared hit=392
+Planning:
+  Buffers: shared hit=87
+Planning Time: 0.784 ms
+Execution Time: 7.373 ms
+=== R24 run 2 ===
+Limit  (cost=986.41..986.46 rows=20 width=24) (actual time=6.255..6.259 rows=20 loops=1)
+  Buffers: shared hit=395
+  ->  Sort  (cost=986.41..991.73 rows=2128 width=24) (actual time=6.254..6.256 rows=20 loops=1)
+        Sort Key: (sum(view_count)) DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=395
+        ->  HashAggregate  (cost=908.51..929.79 rows=2128 width=24) (actual time=5.599..6.059 rows=2019 loops=1)
+              Group Key: user_id
+              Batches: 1  Memory Usage: 369kB
+              Buffers: shared hit=392
+              ->  Seq Scan on stories  (cost=0.00..892.00 rows=2201 width=12) (actual time=4.609..4.926 rows=2197 loops=1)
+                    Filter: (created_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                    Rows Removed by Filter: 37803
+                    Buffers: shared hit=392
+Planning:
+  Buffers: shared hit=87
+Planning Time: 0.445 ms
+Execution Time: 6.370 ms
+=== R24 run 3 ===
+Limit  (cost=986.41..986.46 rows=20 width=24) (actual time=4.079..4.083 rows=20 loops=1)
+  Buffers: shared hit=395
+  ->  Sort  (cost=986.41..991.73 rows=2128 width=24) (actual time=4.078..4.080 rows=20 loops=1)
+        Sort Key: (sum(view_count)) DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=395
+        ->  HashAggregate  (cost=908.51..929.79 rows=2128 width=24) (actual time=3.563..3.885 rows=2019 loops=1)
+              Group Key: user_id
+              Batches: 1  Memory Usage: 369kB
+              Buffers: shared hit=392
+              ->  Seq Scan on stories  (cost=0.00..892.00 rows=2201 width=12) (actual time=2.778..3.022 rows=2197 loops=1)
+                    Filter: (created_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                    Rows Removed by Filter: 37803
+                    Buffers: shared hit=392
+Planning:
+  Buffers: shared hit=87
+Planning Time: 0.567 ms
+Execution Time: 4.183 ms

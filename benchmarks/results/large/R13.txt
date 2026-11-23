@@ -1,0 +1,42 @@
+=== R13 run 1 ===
+Nested Loop Anti Join  (cost=0.86..42.30 rows=3 width=32) (actual time=0.013..0.013 rows=1 loops=1)
+  Buffers: shared hit=10
+  ->  Index Scan using idx_comments_post on comments c  (cost=0.43..20.50 rows=4 width=32) (actual time=0.009..0.009 rows=1 loops=1)
+        Index Cond: (post_id = 59689)
+        Buffers: shared hit=7
+  ->  Index Only Scan using idx_comments_parent on comments r  (cost=0.43..5.45 rows=1 width=8) (actual time=0.003..0.003 rows=0 loops=1)
+        Index Cond: (parent_comment_id = c.comment_id)
+        Heap Fetches: 0
+        Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=234
+Planning Time: 0.375 ms
+Execution Time: 0.032 ms
+=== R13 run 2 ===
+Nested Loop Anti Join  (cost=0.86..42.30 rows=3 width=32) (actual time=0.013..0.013 rows=1 loops=1)
+  Buffers: shared hit=10
+  ->  Index Scan using idx_comments_post on comments c  (cost=0.43..20.50 rows=4 width=32) (actual time=0.008..0.009 rows=1 loops=1)
+        Index Cond: (post_id = 59689)
+        Buffers: shared hit=7
+  ->  Index Only Scan using idx_comments_parent on comments r  (cost=0.43..5.45 rows=1 width=8) (actual time=0.003..0.003 rows=0 loops=1)
+        Index Cond: (parent_comment_id = c.comment_id)
+        Heap Fetches: 0
+        Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=234
+Planning Time: 0.344 ms
+Execution Time: 0.033 ms
+=== R13 run 3 ===
+Nested Loop Anti Join  (cost=0.86..42.30 rows=3 width=32) (actual time=0.014..0.014 rows=1 loops=1)
+  Buffers: shared hit=10
+  ->  Index Scan using idx_comments_post on comments c  (cost=0.43..20.50 rows=4 width=32) (actual time=0.009..0.010 rows=1 loops=1)
+        Index Cond: (post_id = 59689)
+        Buffers: shared hit=7
+  ->  Index Only Scan using idx_comments_parent on comments r  (cost=0.43..5.45 rows=1 width=8) (actual time=0.003..0.003 rows=0 loops=1)
+        Index Cond: (parent_comment_id = c.comment_id)
+        Heap Fetches: 0
+        Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=234
+Planning Time: 0.346 ms
+Execution Time: 0.033 ms

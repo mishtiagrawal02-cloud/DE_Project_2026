@@ -1,0 +1,117 @@
+=== R19 run 1 ===
+Sort  (cost=12373.37..12374.15 rows=312 width=40) (actual time=32.749..32.756 rows=294 loops=1)
+  Sort Key: ((SubPlan 3)) DESC
+  Sort Method: quicksort  Memory: 43kB
+  Buffers: shared hit=13499 read=640 written=5
+  ->  Seq Scan on users u  (cost=0.00..12360.44 rows=312 width=40) (actual time=13.489..32.691 rows=294 loops=1)
+        Filter: is_verified
+        Rows Removed by Filter: 29706
+        Buffers: shared hit=13496 read=640 written=5
+        SubPlan 2
+          ->  Result  (cost=2.98..2.99 rows=1 width=8) (actual time=0.017..0.017 rows=1 loops=294)
+                Buffers: shared hit=485 read=109 written=3
+                InitPlan 1 (returns $1)
+                  ->  Limit  (cost=0.29..2.98 rows=1 width=8) (actual time=0.017..0.017 rows=1 loops=294)
+                        Buffers: shared hit=485 read=109 written=3
+                        ->  Index Only Scan using idx_posts_user_created on posts p  (cost=0.29..8.35 rows=3 width=8) (actual time=0.017..0.017 rows=1 loops=294)
+                              Index Cond: ((user_id = u.user_id) AND (created_at IS NOT NULL))
+                              Heap Fetches: 5
+                              Buffers: shared hit=485 read=109 written=3
+        SubPlan 3
+          ->  Aggregate  (cost=33.80..33.81 rows=1 width=8) (actual time=0.087..0.087 rows=1 loops=294)
+                Buffers: shared hit=12450 read=531 written=2
+                ->  Nested Loop  (cost=4.74..33.75 rows=21 width=0) (actual time=0.005..0.084 rows=74 loops=294)
+                      Buffers: shared hit=12450 read=531 written=2
+                      ->  Bitmap Heap Scan on posts p_1  (cost=4.31..15.82 rows=3 width=8) (actual time=0.003..0.009 rows=11 loops=294)
+                            Recheck Cond: (user_id = u.user_id)
+                            Heap Blocks: exact=3000
+                            Buffers: shared hit=3598 read=1
+                            ->  Bitmap Index Scan on idx_posts_user_created  (cost=0.00..4.31 rows=3 width=0) (actual time=0.002..0.002 rows=11 loops=294)
+                                  Index Cond: (user_id = u.user_id)
+                                  Buffers: shared hit=598 read=1
+                      ->  Index Only Scan using idx_likes_post on likes l  (cost=0.42..5.90 rows=8 width=8) (actual time=0.006..0.007 rows=7 loops=3125)
+                            Index Cond: (post_id = p_1.post_id)
+                            Heap Fetches: 6
+                            Buffers: shared hit=8852 read=530 written=2
+Planning:
+  Buffers: shared hit=249 read=3
+Planning Time: 0.994 ms
+Execution Time: 32.800 ms
+=== R19 run 2 ===
+Sort  (cost=12373.37..12374.15 rows=312 width=40) (actual time=14.248..14.254 rows=294 loops=1)
+  Sort Key: ((SubPlan 3)) DESC
+  Sort Method: quicksort  Memory: 43kB
+  Buffers: shared hit=14133 read=6
+  ->  Seq Scan on users u  (cost=0.00..12360.44 rows=312 width=40) (actual time=2.955..14.190 rows=294 loops=1)
+        Filter: is_verified
+        Rows Removed by Filter: 29706
+        Buffers: shared hit=14130 read=6
+        SubPlan 2
+          ->  Result  (cost=2.98..2.99 rows=1 width=8) (actual time=0.002..0.002 rows=1 loops=294)
+                Buffers: shared hit=594
+                InitPlan 1 (returns $1)
+                  ->  Limit  (cost=0.29..2.98 rows=1 width=8) (actual time=0.002..0.002 rows=1 loops=294)
+                        Buffers: shared hit=594
+                        ->  Index Only Scan using idx_posts_user_created on posts p  (cost=0.29..8.35 rows=3 width=8) (actual time=0.001..0.001 rows=1 loops=294)
+                              Index Cond: ((user_id = u.user_id) AND (created_at IS NOT NULL))
+                              Heap Fetches: 5
+                              Buffers: shared hit=594
+        SubPlan 3
+          ->  Aggregate  (cost=33.80..33.81 rows=1 width=8) (actual time=0.040..0.040 rows=1 loops=294)
+                Buffers: shared hit=12975 read=6
+                ->  Nested Loop  (cost=4.74..33.75 rows=21 width=0) (actual time=0.004..0.038 rows=74 loops=294)
+                      Buffers: shared hit=12975 read=6
+                      ->  Bitmap Heap Scan on posts p_1  (cost=4.31..15.82 rows=3 width=8) (actual time=0.002..0.011 rows=11 loops=294)
+                            Recheck Cond: (user_id = u.user_id)
+                            Heap Blocks: exact=3000
+                            Buffers: shared hit=3599
+                            ->  Bitmap Index Scan on idx_posts_user_created  (cost=0.00..4.31 rows=3 width=0) (actual time=0.001..0.001 rows=11 loops=294)
+                                  Index Cond: (user_id = u.user_id)
+                                  Buffers: shared hit=599
+                      ->  Index Only Scan using idx_likes_post on likes l  (cost=0.42..5.90 rows=8 width=8) (actual time=0.002..0.002 rows=7 loops=3125)
+                            Index Cond: (post_id = p_1.post_id)
+                            Heap Fetches: 6
+                            Buffers: shared hit=9376 read=6
+Planning:
+  Buffers: shared hit=252
+Planning Time: 3.699 ms
+Execution Time: 14.317 ms
+=== R19 run 3 ===
+Sort  (cost=12373.37..12374.15 rows=312 width=40) (actual time=15.503..15.518 rows=294 loops=1)
+  Sort Key: ((SubPlan 3)) DESC
+  Sort Method: quicksort  Memory: 43kB
+  Buffers: shared hit=14139
+  ->  Seq Scan on users u  (cost=0.00..12360.44 rows=312 width=40) (actual time=1.241..15.397 rows=294 loops=1)
+        Filter: is_verified
+        Rows Removed by Filter: 29706
+        Buffers: shared hit=14136
+        SubPlan 2
+          ->  Result  (cost=2.98..2.99 rows=1 width=8) (actual time=0.003..0.003 rows=1 loops=294)
+                Buffers: shared hit=594
+                InitPlan 1 (returns $1)
+                  ->  Limit  (cost=0.29..2.98 rows=1 width=8) (actual time=0.003..0.003 rows=1 loops=294)
+                        Buffers: shared hit=594
+                        ->  Index Only Scan using idx_posts_user_created on posts p  (cost=0.29..8.35 rows=3 width=8) (actual time=0.002..0.002 rows=1 loops=294)
+                              Index Cond: ((user_id = u.user_id) AND (created_at IS NOT NULL))
+                              Heap Fetches: 5
+                              Buffers: shared hit=594
+        SubPlan 3
+          ->  Aggregate  (cost=33.80..33.81 rows=1 width=8) (actual time=0.042..0.042 rows=1 loops=294)
+                Buffers: shared hit=12981
+                ->  Nested Loop  (cost=4.74..33.75 rows=21 width=0) (actual time=0.004..0.040 rows=74 loops=294)
+                      Buffers: shared hit=12981
+                      ->  Bitmap Heap Scan on posts p_1  (cost=4.31..15.82 rows=3 width=8) (actual time=0.002..0.009 rows=11 loops=294)
+                            Recheck Cond: (user_id = u.user_id)
+                            Heap Blocks: exact=3000
+                            Buffers: shared hit=3599
+                            ->  Bitmap Index Scan on idx_posts_user_created  (cost=0.00..4.31 rows=3 width=0) (actual time=0.001..0.001 rows=11 loops=294)
+                                  Index Cond: (user_id = u.user_id)
+                                  Buffers: shared hit=599
+                      ->  Index Only Scan using idx_likes_post on likes l  (cost=0.42..5.90 rows=8 width=8) (actual time=0.002..0.002 rows=7 loops=3125)
+                            Index Cond: (post_id = p_1.post_id)
+                            Heap Fetches: 6
+                            Buffers: shared hit=9382
+Planning:
+  Buffers: shared hit=252
+Planning Time: 0.644 ms
+Execution Time: 15.587 ms

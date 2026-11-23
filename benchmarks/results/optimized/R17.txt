@@ -1,0 +1,87 @@
+=== R17 run 1 ===
+Limit  (cost=2595.43..2595.44 rows=1 width=26) (actual time=16.151..16.155 rows=50 loops=1)
+  Buffers: shared hit=22242
+  ->  Sort  (cost=2595.43..2595.44 rows=1 width=26) (actual time=16.150..16.151 rows=50 loops=1)
+        Sort Key: p.like_count DESC
+        Sort Method: top-N heapsort  Memory: 31kB
+        Buffers: shared hit=22242
+        ->  Nested Loop  (cost=0.58..2595.42 rows=1 width=26) (actual time=5.918..16.074 rows=392 loops=1)
+              Buffers: shared hit=22239
+              ->  Nested Loop  (cost=0.29..2517.99 rows=10 width=20) (actual time=5.876..13.978 rows=1129 loops=1)
+                    Buffers: shared hit=18852
+                    ->  Seq Scan on posts p  (cost=0.00..1914.00 rows=91 width=20) (actual time=5.816..7.851 rows=5996 loops=1)
+                          Filter: (((post_type)::text = 'REEL'::text) AND (EXTRACT(year FROM created_at) = '2026'::numeric))
+                          Rows Removed by Filter: 54004
+                          Buffers: shared hit=864
+                    ->  Index Scan using users_pkey on users u  (cost=0.29..6.64 rows=1 width=8) (actual time=0.001..0.001 rows=0 loops=5996)
+                          Index Cond: (user_id = p.user_id)
+                          Filter: ((account_type)::text = 'CREATOR'::text)
+                          Rows Removed by Filter: 1
+                          Buffers: shared hit=17988
+              ->  Index Scan using post_media_pkey on post_media pm  (cost=0.29..7.74 rows=1 width=14) (actual time=0.002..0.002 rows=0 loops=1129)
+                    Index Cond: ((post_id = p.post_id) AND ("position" = 1))
+                    Filter: (duration_sec > '60'::numeric)
+                    Rows Removed by Filter: 1
+                    Buffers: shared hit=3387
+Planning:
+  Buffers: shared hit=339
+Planning Time: 0.708 ms
+Execution Time: 16.185 ms
+=== R17 run 2 ===
+Limit  (cost=2595.43..2595.44 rows=1 width=26) (actual time=16.725..16.729 rows=50 loops=1)
+  Buffers: shared hit=22242
+  ->  Sort  (cost=2595.43..2595.44 rows=1 width=26) (actual time=16.725..16.727 rows=50 loops=1)
+        Sort Key: p.like_count DESC
+        Sort Method: top-N heapsort  Memory: 31kB
+        Buffers: shared hit=22242
+        ->  Nested Loop  (cost=0.58..2595.42 rows=1 width=26) (actual time=6.677..16.664 rows=392 loops=1)
+              Buffers: shared hit=22239
+              ->  Nested Loop  (cost=0.29..2517.99 rows=10 width=20) (actual time=6.647..15.111 rows=1129 loops=1)
+                    Buffers: shared hit=18852
+                    ->  Seq Scan on posts p  (cost=0.00..1914.00 rows=91 width=20) (actual time=6.627..8.734 rows=5996 loops=1)
+                          Filter: (((post_type)::text = 'REEL'::text) AND (EXTRACT(year FROM created_at) = '2026'::numeric))
+                          Rows Removed by Filter: 54004
+                          Buffers: shared hit=864
+                    ->  Index Scan using users_pkey on users u  (cost=0.29..6.64 rows=1 width=8) (actual time=0.001..0.001 rows=0 loops=5996)
+                          Index Cond: (user_id = p.user_id)
+                          Filter: ((account_type)::text = 'CREATOR'::text)
+                          Rows Removed by Filter: 1
+                          Buffers: shared hit=17988
+              ->  Index Scan using post_media_pkey on post_media pm  (cost=0.29..7.74 rows=1 width=14) (actual time=0.001..0.001 rows=0 loops=1129)
+                    Index Cond: ((post_id = p.post_id) AND ("position" = 1))
+                    Filter: (duration_sec > '60'::numeric)
+                    Rows Removed by Filter: 1
+                    Buffers: shared hit=3387
+Planning:
+  Buffers: shared hit=339
+Planning Time: 0.539 ms
+Execution Time: 16.753 ms
+=== R17 run 3 ===
+Limit  (cost=2595.43..2595.44 rows=1 width=26) (actual time=14.123..14.127 rows=50 loops=1)
+  Buffers: shared hit=22242
+  ->  Sort  (cost=2595.43..2595.44 rows=1 width=26) (actual time=14.123..14.124 rows=50 loops=1)
+        Sort Key: p.like_count DESC
+        Sort Method: top-N heapsort  Memory: 31kB
+        Buffers: shared hit=22242
+        ->  Nested Loop  (cost=0.58..2595.42 rows=1 width=26) (actual time=3.245..14.054 rows=392 loops=1)
+              Buffers: shared hit=22239
+              ->  Nested Loop  (cost=0.29..2517.99 rows=10 width=20) (actual time=3.226..12.340 rows=1129 loops=1)
+                    Buffers: shared hit=18852
+                    ->  Seq Scan on posts p  (cost=0.00..1914.00 rows=91 width=20) (actual time=3.215..5.496 rows=5996 loops=1)
+                          Filter: (((post_type)::text = 'REEL'::text) AND (EXTRACT(year FROM created_at) = '2026'::numeric))
+                          Rows Removed by Filter: 54004
+                          Buffers: shared hit=864
+                    ->  Index Scan using users_pkey on users u  (cost=0.29..6.64 rows=1 width=8) (actual time=0.001..0.001 rows=0 loops=5996)
+                          Index Cond: (user_id = p.user_id)
+                          Filter: ((account_type)::text = 'CREATOR'::text)
+                          Rows Removed by Filter: 1
+                          Buffers: shared hit=17988
+              ->  Index Scan using post_media_pkey on post_media pm  (cost=0.29..7.74 rows=1 width=14) (actual time=0.001..0.001 rows=0 loops=1129)
+                    Index Cond: ((post_id = p.post_id) AND ("position" = 1))
+                    Filter: (duration_sec > '60'::numeric)
+                    Rows Removed by Filter: 1
+                    Buffers: shared hit=3387
+Planning:
+  Buffers: shared hit=339
+Planning Time: 0.563 ms
+Execution Time: 14.159 ms

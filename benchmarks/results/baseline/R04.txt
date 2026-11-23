@@ -1,0 +1,108 @@
+=== R04 run 1 ===
+Sort  (cost=6321.28..6321.29 rows=3 width=48) (actual time=23.065..24.305 rows=12 loops=1)
+  Sort Key: c.created_at
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=3156
+  ->  Finalize GroupAggregate  (cost=6320.96..6321.26 rows=3 width=48) (actual time=23.042..24.289 rows=12 loops=1)
+        Group Key: c.comment_id
+        Buffers: shared hit=3153
+        ->  Gather Merge  (cost=6320.96..6321.22 rows=2 width=48) (actual time=23.035..24.279 rows=12 loops=1)
+              Workers Planned: 1
+              Workers Launched: 1
+              Buffers: shared hit=3153
+              ->  Partial GroupAggregate  (cost=5320.95..5320.98 rows=2 width=48) (actual time=18.750..18.754 rows=6 loops=2)
+                    Group Key: c.comment_id
+                    Buffers: shared hit=3153
+                    ->  Sort  (cost=5320.95..5320.95 rows=2 width=48) (actual time=18.743..18.744 rows=6 loops=2)
+                          Sort Key: c.comment_id
+                          Sort Method: quicksort  Memory: 25kB
+                          Buffers: shared hit=3153
+                          Worker 0:  Sort Method: quicksort  Memory: 25kB
+                          ->  Parallel Hash Right Join  (cost=2654.97..5320.94 rows=2 width=48) (actual time=17.211..18.693 rows=6 loops=2)
+                                Hash Cond: (r.parent_comment_id = c.comment_id)
+                                Buffers: shared hit=3116
+                                ->  Parallel Seq Scan on comments r  (cost=0.00..2434.35 rows=88235 width=16) (actual time=0.005..4.556 rows=75000 loops=2)
+                                      Buffers: shared hit=1552
+                                ->  Parallel Hash  (cost=2654.94..2654.94 rows=2 width=40) (actual time=9.572..9.572 rows=6 loops=2)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 72kB
+                                      Buffers: shared hit=1552
+                                      ->  Parallel Seq Scan on comments c  (cost=0.00..2654.94 rows=2 width=40) (actual time=0.836..9.517 rows=6 loops=2)
+                                            Filter: ((parent_comment_id IS NULL) AND (NOT is_hidden) AND (post_id = 59689))
+                                            Rows Removed by Filter: 74994
+                                            Buffers: shared hit=1552
+Planning:
+  Buffers: shared hit=153
+Planning Time: 1.665 ms
+Execution Time: 24.430 ms
+=== R04 run 2 ===
+Sort  (cost=6321.28..6321.29 rows=3 width=48) (actual time=13.421..14.507 rows=12 loops=1)
+  Sort Key: c.created_at
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=3156
+  ->  Finalize GroupAggregate  (cost=6320.96..6321.26 rows=3 width=48) (actual time=13.405..14.496 rows=12 loops=1)
+        Group Key: c.comment_id
+        Buffers: shared hit=3153
+        ->  Gather Merge  (cost=6320.96..6321.22 rows=2 width=48) (actual time=13.401..14.490 rows=12 loops=1)
+              Workers Planned: 1
+              Workers Launched: 1
+              Buffers: shared hit=3153
+              ->  Partial GroupAggregate  (cost=5320.95..5320.98 rows=2 width=48) (actual time=11.298..11.300 rows=6 loops=2)
+                    Group Key: c.comment_id
+                    Buffers: shared hit=3153
+                    ->  Sort  (cost=5320.95..5320.95 rows=2 width=48) (actual time=11.294..11.295 rows=6 loops=2)
+                          Sort Key: c.comment_id
+                          Sort Method: quicksort  Memory: 25kB
+                          Buffers: shared hit=3153
+                          Worker 0:  Sort Method: quicksort  Memory: 25kB
+                          ->  Parallel Hash Right Join  (cost=2654.97..5320.94 rows=2 width=48) (actual time=10.422..11.260 rows=6 loops=2)
+                                Hash Cond: (r.parent_comment_id = c.comment_id)
+                                Buffers: shared hit=3116
+                                ->  Parallel Seq Scan on comments r  (cost=0.00..2434.35 rows=88235 width=16) (actual time=0.002..2.487 rows=75000 loops=2)
+                                      Buffers: shared hit=1552
+                                ->  Parallel Hash  (cost=2654.94..2654.94 rows=2 width=40) (actual time=6.218..6.219 rows=6 loops=2)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 72kB
+                                      Buffers: shared hit=1552
+                                      ->  Parallel Seq Scan on comments c  (cost=0.00..2654.94 rows=2 width=40) (actual time=0.401..6.180 rows=6 loops=2)
+                                            Filter: ((parent_comment_id IS NULL) AND (NOT is_hidden) AND (post_id = 59689))
+                                            Rows Removed by Filter: 74994
+                                            Buffers: shared hit=1552
+Planning:
+  Buffers: shared hit=153
+Planning Time: 0.639 ms
+Execution Time: 14.571 ms
+=== R04 run 3 ===
+Sort  (cost=6321.28..6321.29 rows=3 width=48) (actual time=10.558..11.613 rows=12 loops=1)
+  Sort Key: c.created_at
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=3156
+  ->  Finalize GroupAggregate  (cost=6320.96..6321.26 rows=3 width=48) (actual time=10.549..11.606 rows=12 loops=1)
+        Group Key: c.comment_id
+        Buffers: shared hit=3153
+        ->  Gather Merge  (cost=6320.96..6321.22 rows=2 width=48) (actual time=10.546..11.601 rows=12 loops=1)
+              Workers Planned: 1
+              Workers Launched: 1
+              Buffers: shared hit=3153
+              ->  Partial GroupAggregate  (cost=5320.95..5320.98 rows=2 width=48) (actual time=9.407..9.409 rows=6 loops=2)
+                    Group Key: c.comment_id
+                    Buffers: shared hit=3153
+                    ->  Sort  (cost=5320.95..5320.95 rows=2 width=48) (actual time=9.400..9.400 rows=6 loops=2)
+                          Sort Key: c.comment_id
+                          Sort Method: quicksort  Memory: 25kB
+                          Buffers: shared hit=3153
+                          Worker 0:  Sort Method: quicksort  Memory: 25kB
+                          ->  Parallel Hash Right Join  (cost=2654.97..5320.94 rows=2 width=48) (actual time=8.457..9.370 rows=6 loops=2)
+                                Hash Cond: (r.parent_comment_id = c.comment_id)
+                                Buffers: shared hit=3116
+                                ->  Parallel Seq Scan on comments r  (cost=0.00..2434.35 rows=88235 width=16) (actual time=0.002..2.431 rows=75000 loops=2)
+                                      Buffers: shared hit=1552
+                                ->  Parallel Hash  (cost=2654.94..2654.94 rows=2 width=40) (actual time=4.294..4.294 rows=6 loops=2)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 72kB
+                                      Buffers: shared hit=1552
+                                      ->  Parallel Seq Scan on comments c  (cost=0.00..2654.94 rows=2 width=40) (actual time=0.219..4.272 rows=6 loops=2)
+                                            Filter: ((parent_comment_id IS NULL) AND (NOT is_hidden) AND (post_id = 59689))
+                                            Rows Removed by Filter: 74994
+                                            Buffers: shared hit=1552
+Planning:
+  Buffers: shared hit=153
+Planning Time: 0.247 ms
+Execution Time: 11.648 ms

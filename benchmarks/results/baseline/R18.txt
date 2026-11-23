@@ -1,0 +1,48 @@
+=== R18 run 1 ===
+GroupAggregate  (cost=2077.09..2083.84 rows=300 width=18) (actual time=5.836..6.009 rows=120 loops=1)
+  Group Key: ((created_at)::date), post_type
+  Buffers: shared hit=870
+  ->  Sort  (cost=2077.09..2077.84 rows=300 width=10) (actual time=5.819..5.879 rows=3296 loops=1)
+        Sort Key: ((created_at)::date), post_type
+        Sort Method: quicksort  Memory: 225kB
+        Buffers: shared hit=870
+        ->  Seq Scan on posts  (cost=0.00..2064.75 rows=300 width=10) (actual time=4.629..5.396 rows=3296 loops=1)
+              Filter: (((created_at)::date >= '2026-06-01'::date) AND ((created_at)::date <= '2026-06-30'::date))
+              Rows Removed by Filter: 56704
+              Buffers: shared hit=864
+Planning:
+  Buffers: shared hit=91
+Planning Time: 0.176 ms
+Execution Time: 6.036 ms
+=== R18 run 2 ===
+GroupAggregate  (cost=2077.09..2083.84 rows=300 width=18) (actual time=7.064..10.797 rows=120 loops=1)
+  Group Key: ((created_at)::date), post_type
+  Buffers: shared hit=870
+  ->  Sort  (cost=2077.09..2077.84 rows=300 width=10) (actual time=7.037..10.422 rows=3296 loops=1)
+        Sort Key: ((created_at)::date), post_type
+        Sort Method: quicksort  Memory: 225kB
+        Buffers: shared hit=870
+        ->  Seq Scan on posts  (cost=0.00..2064.75 rows=300 width=10) (actual time=5.088..6.091 rows=3296 loops=1)
+              Filter: (((created_at)::date >= '2026-06-01'::date) AND ((created_at)::date <= '2026-06-30'::date))
+              Rows Removed by Filter: 56704
+              Buffers: shared hit=864
+Planning:
+  Buffers: shared hit=91
+Planning Time: 0.159 ms
+Execution Time: 10.833 ms
+=== R18 run 3 ===
+GroupAggregate  (cost=2077.09..2083.84 rows=300 width=18) (actual time=5.845..6.078 rows=120 loops=1)
+  Group Key: ((created_at)::date), post_type
+  Buffers: shared hit=870
+  ->  Sort  (cost=2077.09..2077.84 rows=300 width=10) (actual time=5.835..5.905 rows=3296 loops=1)
+        Sort Key: ((created_at)::date), post_type
+        Sort Method: quicksort  Memory: 225kB
+        Buffers: shared hit=870
+        ->  Seq Scan on posts  (cost=0.00..2064.75 rows=300 width=10) (actual time=4.793..5.386 rows=3296 loops=1)
+              Filter: (((created_at)::date >= '2026-06-01'::date) AND ((created_at)::date <= '2026-06-30'::date))
+              Rows Removed by Filter: 56704
+              Buffers: shared hit=864
+Planning:
+  Buffers: shared hit=91
+Planning Time: 0.157 ms
+Execution Time: 6.105 ms

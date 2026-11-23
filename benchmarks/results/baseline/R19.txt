@@ -1,0 +1,105 @@
+=== R19 run 1 ===
+Sort  (cost=3313077.75..3313078.49 rows=294 width=40) (actual time=8003.441..8003.451 rows=294 loops=1)
+  Sort Key: ((SubPlan 2)) DESC
+  Sort Method: quicksort  Memory: 43kB
+  Buffers: shared hit=1184355
+  ->  Seq Scan on users u  (cost=0.00..3313065.70 rows=294 width=40) (actual time=30.378..8002.866 rows=294 loops=1)
+        Filter: is_verified
+        Rows Removed by Filter: 29706
+        Buffers: shared hit=1184352
+        SubPlan 1
+          ->  Aggregate  (cost=1614.01..1614.02 rows=1 width=8) (actual time=2.537..2.537 rows=1 loops=294)
+                Buffers: shared hit=254016
+                ->  Seq Scan on posts p  (cost=0.00..1614.00 rows=3 width=8) (actual time=0.893..2.524 rows=11 loops=294)
+                      Filter: (user_id = u.user_id)
+                      Rows Removed by Filter: 59989
+                      Buffers: shared hit=254016
+        SubPlan 2
+          ->  Aggregate  (cost=9652.09..9652.10 rows=1 width=8) (actual time=24.665..24.665 rows=1 loops=294)
+                Buffers: shared hit=929808
+                ->  Hash Join  (cost=1614.04..9652.03 rows=21 width=0) (actual time=3.746..24.638 rows=74 loops=294)
+                      Hash Cond: (l.post_id = p_1.post_id)
+                      Buffers: shared hit=929808
+                      ->  Seq Scan on likes l  (cost=0.00..6935.54 rows=419954 width=8) (actual time=0.002..12.619 rows=419954 loops=247)
+                            Buffers: shared hit=675792
+                      ->  Hash  (cost=1614.00..1614.00 rows=3 width=8) (actual time=2.343..2.343 rows=11 loops=294)
+                            Buckets: 1024  Batches: 1  Memory Usage: 22kB
+                            Buffers: shared hit=254016
+                            ->  Seq Scan on posts p_1  (cost=0.00..1614.00 rows=3 width=8) (actual time=0.870..2.337 rows=11 loops=294)
+                                  Filter: (user_id = u.user_id)
+                                  Rows Removed by Filter: 59989
+                                  Buffers: shared hit=254016
+Planning:
+  Buffers: shared hit=209
+Planning Time: 0.475 ms
+Execution Time: 8003.824 ms
+=== R19 run 2 ===
+Sort  (cost=3313077.75..3313078.49 rows=294 width=40) (actual time=8388.411..8388.422 rows=294 loops=1)
+  Sort Key: ((SubPlan 2)) DESC
+  Sort Method: quicksort  Memory: 43kB
+  Buffers: shared hit=1184355
+  ->  Seq Scan on users u  (cost=0.00..3313065.70 rows=294 width=40) (actual time=36.461..8387.821 rows=294 loops=1)
+        Filter: is_verified
+        Rows Removed by Filter: 29706
+        Buffers: shared hit=1184352
+        SubPlan 1
+          ->  Aggregate  (cost=1614.01..1614.02 rows=1 width=8) (actual time=2.616..2.616 rows=1 loops=294)
+                Buffers: shared hit=254016
+                ->  Seq Scan on posts p  (cost=0.00..1614.00 rows=3 width=8) (actual time=0.979..2.603 rows=11 loops=294)
+                      Filter: (user_id = u.user_id)
+                      Rows Removed by Filter: 59989
+                      Buffers: shared hit=254016
+        SubPlan 2
+          ->  Aggregate  (cost=9652.09..9652.10 rows=1 width=8) (actual time=25.890..25.891 rows=1 loops=294)
+                Buffers: shared hit=929808
+                ->  Hash Join  (cost=1614.04..9652.03 rows=21 width=0) (actual time=3.925..25.865 rows=74 loops=294)
+                      Hash Cond: (l.post_id = p_1.post_id)
+                      Buffers: shared hit=929808
+                      ->  Seq Scan on likes l  (cost=0.00..6935.54 rows=419954 width=8) (actual time=0.002..13.416 rows=419954 loops=247)
+                            Buffers: shared hit=675792
+                      ->  Hash  (cost=1614.00..1614.00 rows=3 width=8) (actual time=2.323..2.323 rows=11 loops=294)
+                            Buckets: 1024  Batches: 1  Memory Usage: 22kB
+                            Buffers: shared hit=254016
+                            ->  Seq Scan on posts p_1  (cost=0.00..1614.00 rows=3 width=8) (actual time=0.868..2.318 rows=11 loops=294)
+                                  Filter: (user_id = u.user_id)
+                                  Rows Removed by Filter: 59989
+                                  Buffers: shared hit=254016
+Planning:
+  Buffers: shared hit=209
+Planning Time: 0.500 ms
+Execution Time: 8388.481 ms
+=== R19 run 3 ===
+Sort  (cost=3313077.75..3313078.49 rows=294 width=40) (actual time=8496.867..8496.876 rows=294 loops=1)
+  Sort Key: ((SubPlan 2)) DESC
+  Sort Method: quicksort  Memory: 43kB
+  Buffers: shared hit=1184355
+  ->  Seq Scan on users u  (cost=0.00..3313065.70 rows=294 width=40) (actual time=35.747..8496.337 rows=294 loops=1)
+        Filter: is_verified
+        Rows Removed by Filter: 29706
+        Buffers: shared hit=1184352
+        SubPlan 1
+          ->  Aggregate  (cost=1614.01..1614.02 rows=1 width=8) (actual time=2.590..2.590 rows=1 loops=294)
+                Buffers: shared hit=254016
+                ->  Seq Scan on posts p  (cost=0.00..1614.00 rows=3 width=8) (actual time=0.944..2.579 rows=11 loops=294)
+                      Filter: (user_id = u.user_id)
+                      Rows Removed by Filter: 59989
+                      Buffers: shared hit=254016
+        SubPlan 2
+          ->  Aggregate  (cost=9652.09..9652.10 rows=1 width=8) (actual time=26.292..26.292 rows=1 loops=294)
+                Buffers: shared hit=929808
+                ->  Hash Join  (cost=1614.04..9652.03 rows=21 width=0) (actual time=4.002..26.271 rows=74 loops=294)
+                      Hash Cond: (l.post_id = p_1.post_id)
+                      Buffers: shared hit=929808
+                      ->  Seq Scan on likes l  (cost=0.00..6935.54 rows=419954 width=8) (actual time=0.002..13.531 rows=419954 loops=247)
+                            Buffers: shared hit=675792
+                      ->  Hash  (cost=1614.00..1614.00 rows=3 width=8) (actual time=2.381..2.381 rows=11 loops=294)
+                            Buckets: 1024  Batches: 1  Memory Usage: 22kB
+                            Buffers: shared hit=254016
+                            ->  Seq Scan on posts p_1  (cost=0.00..1614.00 rows=3 width=8) (actual time=0.904..2.376 rows=11 loops=294)
+                                  Filter: (user_id = u.user_id)
+                                  Rows Removed by Filter: 59989
+                                  Buffers: shared hit=254016
+Planning:
+  Buffers: shared hit=209
+Planning Time: 0.822 ms
+Execution Time: 8496.953 ms

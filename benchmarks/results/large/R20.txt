@@ -1,0 +1,111 @@
+=== R20 run 1 ===
+Limit  (cost=76375.59..76375.61 rows=10 width=16) (actual time=65.389..65.605 rows=10 loops=1)
+  Buffers: shared hit=205432 read=8999
+  ->  Sort  (cost=76375.59..76786.66 rows=164430 width=16) (actual time=65.388..65.604 rows=10 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=205432 read=8999
+        ->  Finalize GroupAggregate  (cost=53477.96..72822.31 rows=164430 width=16) (actual time=49.658..62.922 rows=64587 loops=1)
+              Group Key: c.post_id
+              Buffers: shared hit=205432 read=8999
+              ->  Gather Merge  (cost=53477.96..70492.89 rows=137024 width=16) (actual time=49.656..57.707 rows=64587 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=205432 read=8999
+                    ->  Partial GroupAggregate  (cost=52477.94..53676.90 rows=68512 width=16) (actual time=47.973..53.596 rows=21529 loops=3)
+                          Group Key: c.post_id
+                          Buffers: shared hit=205432 read=8999
+                          ->  Sort  (cost=52477.94..52649.22 rows=68512 width=8) (actual time=47.967..49.572 rows=86036 loops=3)
+                                Sort Key: c.post_id
+                                Sort Method: quicksort  Memory: 3073kB
+                                Buffers: shared hit=205432 read=8999
+                                Worker 0:  Sort Method: quicksort  Memory: 3073kB
+                                Worker 1:  Sort Method: quicksort  Memory: 3073kB
+                                ->  Nested Loop  (cost=0.43..46975.03 rows=68512 width=8) (actual time=27.333..45.848 rows=86036 loops=3)
+                                      Buffers: shared hit=205416 read=8999
+                                      ->  Parallel Seq Scan on posts p  (cost=0.00..22858.00 rows=27405 width=8) (actual time=27.226..28.806 rows=21978 loops=3)
+                                            Filter: (created_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                                            Rows Removed by Filter: 378022
+                                            Buffers: shared hit=8019 read=8589
+                                      ->  Index Only Scan using idx_comments_post on comments c  (cost=0.43..0.84 rows=4 width=8) (actual time=0.000..0.001 rows=4 loops=65934)
+                                            Index Cond: (post_id = p.post_id)
+                                            Heap Fetches: 0
+                                            Buffers: shared hit=197397 read=410
+Planning:
+  Buffers: shared hit=149 read=35
+Planning Time: 0.612 ms
+Execution Time: 65.635 ms
+=== R20 run 2 ===
+Limit  (cost=76375.59..76375.61 rows=10 width=16) (actual time=60.501..60.963 rows=10 loops=1)
+  Buffers: shared hit=205938 read=8493
+  ->  Sort  (cost=76375.59..76786.66 rows=164430 width=16) (actual time=60.501..60.962 rows=10 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=205938 read=8493
+        ->  Finalize GroupAggregate  (cost=53477.96..72822.31 rows=164430 width=16) (actual time=46.599..58.932 rows=64587 loops=1)
+              Group Key: c.post_id
+              Buffers: shared hit=205938 read=8493
+              ->  Gather Merge  (cost=53477.96..70492.89 rows=137024 width=16) (actual time=46.597..54.335 rows=64587 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=205938 read=8493
+                    ->  Partial GroupAggregate  (cost=52477.94..53676.90 rows=68512 width=16) (actual time=45.076..50.408 rows=21529 loops=3)
+                          Group Key: c.post_id
+                          Buffers: shared hit=205938 read=8493
+                          ->  Sort  (cost=52477.94..52649.22 rows=68512 width=8) (actual time=45.070..46.650 rows=86036 loops=3)
+                                Sort Key: c.post_id
+                                Sort Method: quicksort  Memory: 3073kB
+                                Buffers: shared hit=205938 read=8493
+                                Worker 0:  Sort Method: quicksort  Memory: 3073kB
+                                Worker 1:  Sort Method: quicksort  Memory: 3073kB
+                                ->  Nested Loop  (cost=0.43..46975.03 rows=68512 width=8) (actual time=24.269..42.949 rows=86036 loops=3)
+                                      Buffers: shared hit=205922 read=8493
+                                      ->  Parallel Seq Scan on posts p  (cost=0.00..22858.00 rows=27405 width=8) (actual time=24.225..25.741 rows=21978 loops=3)
+                                            Filter: (created_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                                            Rows Removed by Filter: 378022
+                                            Buffers: shared hit=8115 read=8493
+                                      ->  Index Only Scan using idx_comments_post on comments c  (cost=0.43..0.84 rows=4 width=8) (actual time=0.000..0.001 rows=4 loops=65934)
+                                            Index Cond: (post_id = p.post_id)
+                                            Heap Fetches: 0
+                                            Buffers: shared hit=197807
+Planning:
+  Buffers: shared hit=184
+Planning Time: 0.384 ms
+Execution Time: 60.997 ms
+=== R20 run 3 ===
+Limit  (cost=76375.59..76375.61 rows=10 width=16) (actual time=60.285..60.551 rows=10 loops=1)
+  Buffers: shared hit=206034 read=8397
+  ->  Sort  (cost=76375.59..76786.66 rows=164430 width=16) (actual time=60.284..60.550 rows=10 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=206034 read=8397
+        ->  Finalize GroupAggregate  (cost=53477.96..72822.31 rows=164430 width=16) (actual time=44.660..57.494 rows=64587 loops=1)
+              Group Key: c.post_id
+              Buffers: shared hit=206034 read=8397
+              ->  Gather Merge  (cost=53477.96..70492.89 rows=137024 width=16) (actual time=44.658..52.606 rows=64587 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=206034 read=8397
+                    ->  Partial GroupAggregate  (cost=52477.94..53676.90 rows=68512 width=16) (actual time=43.295..48.408 rows=21529 loops=3)
+                          Group Key: c.post_id
+                          Buffers: shared hit=206034 read=8397
+                          ->  Sort  (cost=52477.94..52649.22 rows=68512 width=8) (actual time=43.290..44.840 rows=86036 loops=3)
+                                Sort Key: c.post_id
+                                Sort Method: quicksort  Memory: 3073kB
+                                Buffers: shared hit=206034 read=8397
+                                Worker 0:  Sort Method: quicksort  Memory: 3073kB
+                                Worker 1:  Sort Method: quicksort  Memory: 3073kB
+                                ->  Nested Loop  (cost=0.43..46975.03 rows=68512 width=8) (actual time=22.705..41.149 rows=86036 loops=3)
+                                      Buffers: shared hit=206018 read=8397
+                                      ->  Parallel Seq Scan on posts p  (cost=0.00..22858.00 rows=27405 width=8) (actual time=22.664..24.113 rows=21978 loops=3)
+                                            Filter: (created_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                                            Rows Removed by Filter: 378022
+                                            Buffers: shared hit=8211 read=8397
+                                      ->  Index Only Scan using idx_comments_post on comments c  (cost=0.43..0.84 rows=4 width=8) (actual time=0.000..0.001 rows=4 loops=65934)
+                                            Index Cond: (post_id = p.post_id)
+                                            Heap Fetches: 0
+                                            Buffers: shared hit=197807
+Planning:
+  Buffers: shared hit=184
+Planning Time: 0.358 ms
+Execution Time: 60.581 ms

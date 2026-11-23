@@ -1,0 +1,81 @@
+=== R10 run 1 ===
+Sort  (cost=15197.01..15197.01 rows=1 width=34) (actual time=27.052..27.981 rows=66 loops=1)
+  Sort Key: s.created_at DESC
+  Sort Method: quicksort  Memory: 29kB
+  Buffers: shared hit=816 read=6802
+  ->  Gather  (cost=1029.86..15197.00 rows=1 width=34) (actual time=24.678..27.957 rows=66 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=813 read=6802
+        ->  Hash Join  (cost=29.86..14196.90 rows=1 width=34) (actual time=23.207..25.619 rows=22 loops=3)
+              Hash Cond: (s.user_id = f.followee_id)
+              Buffers: shared hit=813 read=6802
+              ->  Parallel Seq Scan on stories s  (cost=0.00..14162.67 rows=1667 width=34) (actual time=22.959..25.211 rows=14652 loops=3)
+                    Filter: ((date(created_at) >= '2026-06-01'::date) AND (date(created_at) <= '2026-06-30'::date))
+                    Rows Removed by Filter: 252015
+                    Buffers: shared hit=694 read=6802
+              ->  Hash  (cost=29.69..29.69 rows=13 width=8) (actual time=0.020..0.020 rows=8 loops=3)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=23
+                    ->  Index Scan using follows_pkey on follows f  (cost=0.43..29.69 rows=13 width=8) (actual time=0.015..0.015 rows=8 loops=3)
+                          Index Cond: (follower_id = 1042)
+                          Filter: ((status)::text = 'ACCEPTED'::text)
+                          Buffers: shared hit=23
+Planning:
+  Buffers: shared hit=226 read=1
+Planning Time: 0.544 ms
+Execution Time: 28.030 ms
+=== R10 run 2 ===
+Sort  (cost=15197.01..15197.01 rows=1 width=34) (actual time=19.581..20.475 rows=66 loops=1)
+  Sort Key: s.created_at DESC
+  Sort Method: quicksort  Memory: 29kB
+  Buffers: shared hit=912 read=6706
+  ->  Gather  (cost=1029.86..15197.00 rows=1 width=34) (actual time=17.793..20.461 rows=66 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=909 read=6706
+        ->  Hash Join  (cost=29.86..14196.90 rows=1 width=34) (actual time=16.606..18.364 rows=22 loops=3)
+              Hash Cond: (s.user_id = f.followee_id)
+              Buffers: shared hit=909 read=6706
+              ->  Parallel Seq Scan on stories s  (cost=0.00..14162.67 rows=1667 width=34) (actual time=16.433..17.963 rows=14652 loops=3)
+                    Filter: ((date(created_at) >= '2026-06-01'::date) AND (date(created_at) <= '2026-06-30'::date))
+                    Rows Removed by Filter: 252015
+                    Buffers: shared hit=790 read=6706
+              ->  Hash  (cost=29.69..29.69 rows=13 width=8) (actual time=0.018..0.018 rows=8 loops=3)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=23
+                    ->  Index Scan using follows_pkey on follows f  (cost=0.43..29.69 rows=13 width=8) (actual time=0.013..0.014 rows=8 loops=3)
+                          Index Cond: (follower_id = 1042)
+                          Filter: ((status)::text = 'ACCEPTED'::text)
+                          Buffers: shared hit=23
+Planning:
+  Buffers: shared hit=227
+Planning Time: 0.327 ms
+Execution Time: 20.498 ms
+=== R10 run 3 ===
+Sort  (cost=15197.01..15197.01 rows=1 width=34) (actual time=18.795..19.631 rows=66 loops=1)
+  Sort Key: s.created_at DESC
+  Sort Method: quicksort  Memory: 29kB
+  Buffers: shared hit=1008 read=6610
+  ->  Gather  (cost=1029.86..15197.00 rows=1 width=34) (actual time=16.905..19.617 rows=66 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=1005 read=6610
+        ->  Hash Join  (cost=29.86..14196.90 rows=1 width=34) (actual time=15.871..17.598 rows=22 loops=3)
+              Hash Cond: (s.user_id = f.followee_id)
+              Buffers: shared hit=1005 read=6610
+              ->  Parallel Seq Scan on stories s  (cost=0.00..14162.67 rows=1667 width=34) (actual time=15.662..17.188 rows=14652 loops=3)
+                    Filter: ((date(created_at) >= '2026-06-01'::date) AND (date(created_at) <= '2026-06-30'::date))
+                    Rows Removed by Filter: 252015
+                    Buffers: shared hit=886 read=6610
+              ->  Hash  (cost=29.69..29.69 rows=13 width=8) (actual time=0.019..0.019 rows=8 loops=3)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=23
+                    ->  Index Scan using follows_pkey on follows f  (cost=0.43..29.69 rows=13 width=8) (actual time=0.013..0.014 rows=8 loops=3)
+                          Index Cond: (follower_id = 1042)
+                          Filter: ((status)::text = 'ACCEPTED'::text)
+                          Buffers: shared hit=23
+Planning:
+  Buffers: shared hit=227
+Planning Time: 0.309 ms
+Execution Time: 19.653 ms

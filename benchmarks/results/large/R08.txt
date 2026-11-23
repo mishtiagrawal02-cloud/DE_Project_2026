@@ -1,0 +1,108 @@
+=== R08 run 1 ===
+Limit  (cost=435.80..435.85 rows=20 width=16) (actual time=1.638..1.640 rows=20 loops=1)
+  Buffers: shared hit=28 read=18
+  ->  Sort  (cost=435.80..436.22 rows=169 width=16) (actual time=1.638..1.638 rows=20 loops=1)
+        Sort Key: (count(*)) DESC, f2.followee_id
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=28 read=18
+        ->  HashAggregate  (cost=429.61..431.30 rows=169 width=16) (actual time=1.622..1.626 rows=56 loops=1)
+              Group Key: f2.followee_id
+              Batches: 1  Memory Usage: 40kB
+              Buffers: shared hit=25 read=18
+              ->  Hash Anti Join  (cost=9.69..428.76 rows=169 width=8) (actual time=0.025..1.404 rows=56 loops=1)
+                    Hash Cond: (f2.followee_id = x.followee_id)
+                    Buffers: shared hit=25 read=18
+                    ->  Nested Loop  (cost=0.86..417.81 rows=169 width=8) (actual time=0.014..1.389 rows=57 loops=1)
+                          Buffers: shared hit=21 read=18
+                          ->  Index Scan using follows_pkey on follows f1  (cost=0.43..29.69 rows=13 width=8) (actual time=0.009..0.009 rows=8 loops=1)
+                                Index Cond: (follower_id = 1042)
+                                Filter: ((status)::text = 'ACCEPTED'::text)
+                                Buffers: shared hit=7
+                          ->  Index Scan using follows_pkey on follows f2  (cost=0.43..29.73 rows=13 width=16) (actual time=0.171..0.172 rows=7 loops=8)
+                                Index Cond: (follower_id = f1.followee_id)
+                                Filter: ((followee_id <> 1042) AND ((status)::text = 'ACCEPTED'::text))
+                                Rows Removed by Filter: 0
+                                Buffers: shared hit=14 read=18
+                    ->  Hash  (cost=8.66..8.66 rows=13 width=8) (actual time=0.007..0.008 rows=8 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=4
+                          ->  Index Only Scan using follows_pkey on follows x  (cost=0.43..8.66 rows=13 width=8) (actual time=0.003..0.004 rows=8 loops=1)
+                                Index Cond: (follower_id = 1042)
+                                Heap Fetches: 0
+                                Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=129 read=4
+Planning Time: 0.822 ms
+Execution Time: 1.670 ms
+=== R08 run 2 ===
+Limit  (cost=435.80..435.85 rows=20 width=16) (actual time=0.079..0.081 rows=20 loops=1)
+  Buffers: shared hit=46
+  ->  Sort  (cost=435.80..436.22 rows=169 width=16) (actual time=0.079..0.080 rows=20 loops=1)
+        Sort Key: (count(*)) DESC, f2.followee_id
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=46
+        ->  HashAggregate  (cost=429.61..431.30 rows=169 width=16) (actual time=0.065..0.069 rows=56 loops=1)
+              Group Key: f2.followee_id
+              Batches: 1  Memory Usage: 40kB
+              Buffers: shared hit=43
+              ->  Hash Anti Join  (cost=9.69..428.76 rows=169 width=8) (actual time=0.020..0.059 rows=56 loops=1)
+                    Hash Cond: (f2.followee_id = x.followee_id)
+                    Buffers: shared hit=43
+                    ->  Nested Loop  (cost=0.86..417.81 rows=169 width=8) (actual time=0.010..0.046 rows=57 loops=1)
+                          Buffers: shared hit=39
+                          ->  Index Scan using follows_pkey on follows f1  (cost=0.43..29.69 rows=13 width=8) (actual time=0.007..0.008 rows=8 loops=1)
+                                Index Cond: (follower_id = 1042)
+                                Filter: ((status)::text = 'ACCEPTED'::text)
+                                Buffers: shared hit=7
+                          ->  Index Scan using follows_pkey on follows f2  (cost=0.43..29.73 rows=13 width=16) (actual time=0.004..0.004 rows=7 loops=8)
+                                Index Cond: (follower_id = f1.followee_id)
+                                Filter: ((followee_id <> 1042) AND ((status)::text = 'ACCEPTED'::text))
+                                Rows Removed by Filter: 0
+                                Buffers: shared hit=32
+                    ->  Hash  (cost=8.66..8.66 rows=13 width=8) (actual time=0.007..0.007 rows=8 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=4
+                          ->  Index Only Scan using follows_pkey on follows x  (cost=0.43..8.66 rows=13 width=8) (actual time=0.003..0.004 rows=8 loops=1)
+                                Index Cond: (follower_id = 1042)
+                                Heap Fetches: 0
+                                Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=133
+Planning Time: 0.330 ms
+Execution Time: 0.112 ms
+=== R08 run 3 ===
+Limit  (cost=435.80..435.85 rows=20 width=16) (actual time=0.146..0.148 rows=20 loops=1)
+  Buffers: shared hit=46
+  ->  Sort  (cost=435.80..436.22 rows=169 width=16) (actual time=0.145..0.146 rows=20 loops=1)
+        Sort Key: (count(*)) DESC, f2.followee_id
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=46
+        ->  HashAggregate  (cost=429.61..431.30 rows=169 width=16) (actual time=0.118..0.125 rows=56 loops=1)
+              Group Key: f2.followee_id
+              Batches: 1  Memory Usage: 40kB
+              Buffers: shared hit=43
+              ->  Hash Anti Join  (cost=9.69..428.76 rows=169 width=8) (actual time=0.043..0.107 rows=56 loops=1)
+                    Hash Cond: (f2.followee_id = x.followee_id)
+                    Buffers: shared hit=43
+                    ->  Nested Loop  (cost=0.86..417.81 rows=169 width=8) (actual time=0.017..0.074 rows=57 loops=1)
+                          Buffers: shared hit=39
+                          ->  Index Scan using follows_pkey on follows f1  (cost=0.43..29.69 rows=13 width=8) (actual time=0.012..0.013 rows=8 loops=1)
+                                Index Cond: (follower_id = 1042)
+                                Filter: ((status)::text = 'ACCEPTED'::text)
+                                Buffers: shared hit=7
+                          ->  Index Scan using follows_pkey on follows f2  (cost=0.43..29.73 rows=13 width=16) (actual time=0.006..0.007 rows=7 loops=8)
+                                Index Cond: (follower_id = f1.followee_id)
+                                Filter: ((followee_id <> 1042) AND ((status)::text = 'ACCEPTED'::text))
+                                Rows Removed by Filter: 0
+                                Buffers: shared hit=32
+                    ->  Hash  (cost=8.66..8.66 rows=13 width=8) (actual time=0.021..0.021 rows=8 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=4
+                          ->  Index Only Scan using follows_pkey on follows x  (cost=0.43..8.66 rows=13 width=8) (actual time=0.015..0.015 rows=8 loops=1)
+                                Index Cond: (follower_id = 1042)
+                                Heap Fetches: 0
+                                Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=133
+Planning Time: 0.301 ms
+Execution Time: 0.177 ms

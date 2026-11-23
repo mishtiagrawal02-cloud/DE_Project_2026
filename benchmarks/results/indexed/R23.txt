@@ -1,0 +1,36 @@
+=== R23 run 1 ===
+Result  (cost=8.44..8.45 rows=1 width=1) (actual time=0.091..0.091 rows=1 loops=1)
+  Buffers: shared hit=8
+  InitPlan 1 (returns $0)
+    ->  Index Only Scan using likes_pkey on likes  (cost=0.42..8.44 rows=1 width=0) (actual time=0.088..0.088 rows=0 loops=1)
+          Index Cond: ((user_id = 1042) AND (post_id = 59689))
+          Heap Fetches: 1
+          Buffers: shared hit=8
+Planning:
+  Buffers: shared hit=83
+Planning Time: 0.556 ms
+Execution Time: 0.116 ms
+=== R23 run 2 ===
+Result  (cost=8.44..8.45 rows=1 width=1) (actual time=0.037..0.038 rows=1 loops=1)
+  Buffers: shared hit=6
+  InitPlan 1 (returns $0)
+    ->  Index Only Scan using likes_pkey on likes  (cost=0.42..8.44 rows=1 width=0) (actual time=0.034..0.034 rows=0 loops=1)
+          Index Cond: ((user_id = 1042) AND (post_id = 59689))
+          Heap Fetches: 0
+          Buffers: shared hit=6
+Planning:
+  Buffers: shared hit=83
+Planning Time: 0.767 ms
+Execution Time: 0.073 ms
+=== R23 run 3 ===
+Result  (cost=8.44..8.45 rows=1 width=1) (actual time=0.026..0.027 rows=1 loops=1)
+  Buffers: shared hit=6
+  InitPlan 1 (returns $0)
+    ->  Index Only Scan using likes_pkey on likes  (cost=0.42..8.44 rows=1 width=0) (actual time=0.023..0.023 rows=0 loops=1)
+          Index Cond: ((user_id = 1042) AND (post_id = 59689))
+          Heap Fetches: 0
+          Buffers: shared hit=6
+Planning:
+  Buffers: shared hit=83
+Planning Time: 0.610 ms
+Execution Time: 0.060 ms

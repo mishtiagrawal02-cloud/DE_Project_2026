@@ -1,0 +1,90 @@
+=== R04 run 1 ===
+Sort  (cost=41.03..41.04 rows=3 width=48) (actual time=1.348..1.350 rows=12 loops=1)
+  Sort Key: c.created_at
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=37 read=12
+  ->  GroupAggregate  (cost=40.95..41.00 rows=3 width=48) (actual time=1.308..1.322 rows=12 loops=1)
+        Group Key: c.comment_id
+        Buffers: shared hit=34 read=12
+        ->  Sort  (cost=40.95..40.96 rows=3 width=48) (actual time=1.302..1.304 rows=12 loops=1)
+              Sort Key: c.comment_id
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=34 read=12
+              ->  Nested Loop Left Join  (cost=4.61..40.93 rows=3 width=48) (actual time=0.393..1.276 rows=12 loops=1)
+                    Buffers: shared hit=31 read=12
+                    ->  Bitmap Heap Scan on comments c  (cost=4.32..15.96 rows=3 width=40) (actual time=0.338..0.390 rows=12 loops=1)
+                          Recheck Cond: (post_id = 59689)
+                          Filter: ((parent_comment_id IS NULL) AND (NOT is_hidden))
+                          Rows Removed by Filter: 1
+                          Heap Blocks: exact=13
+                          Buffers: shared hit=16 read=2
+                          ->  Bitmap Index Scan on idx_comments_post  (cost=0.00..4.32 rows=3 width=0) (actual time=0.330..0.330 rows=13 loops=1)
+                                Index Cond: (post_id = 59689)
+                                Buffers: shared hit=3 read=2
+                    ->  Index Scan using idx_comments_parent on comments r  (cost=0.29..8.31 rows=1 width=16) (actual time=0.073..0.073 rows=0 loops=12)
+                          Index Cond: (parent_comment_id = c.comment_id)
+                          Buffers: shared hit=15 read=10
+Planning:
+  Buffers: shared hit=176 read=5
+Planning Time: 2.250 ms
+Execution Time: 1.446 ms
+=== R04 run 2 ===
+Sort  (cost=41.03..41.04 rows=3 width=48) (actual time=0.131..0.131 rows=12 loops=1)
+  Sort Key: c.created_at
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=49
+  ->  GroupAggregate  (cost=40.95..41.00 rows=3 width=48) (actual time=0.111..0.118 rows=12 loops=1)
+        Group Key: c.comment_id
+        Buffers: shared hit=46
+        ->  Sort  (cost=40.95..40.96 rows=3 width=48) (actual time=0.107..0.108 rows=12 loops=1)
+              Sort Key: c.comment_id
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=46
+              ->  Nested Loop Left Join  (cost=4.61..40.93 rows=3 width=48) (actual time=0.021..0.080 rows=12 loops=1)
+                    Buffers: shared hit=43
+                    ->  Bitmap Heap Scan on comments c  (cost=4.32..15.96 rows=3 width=40) (actual time=0.017..0.046 rows=12 loops=1)
+                          Recheck Cond: (post_id = 59689)
+                          Filter: ((parent_comment_id IS NULL) AND (NOT is_hidden))
+                          Rows Removed by Filter: 1
+                          Heap Blocks: exact=13
+                          Buffers: shared hit=18
+                          ->  Bitmap Index Scan on idx_comments_post  (cost=0.00..4.32 rows=3 width=0) (actual time=0.011..0.012 rows=13 loops=1)
+                                Index Cond: (post_id = 59689)
+                                Buffers: shared hit=5
+                    ->  Index Scan using idx_comments_parent on comments r  (cost=0.29..8.31 rows=1 width=16) (actual time=0.002..0.002 rows=0 loops=12)
+                          Index Cond: (parent_comment_id = c.comment_id)
+                          Buffers: shared hit=25
+Planning:
+  Buffers: shared hit=181
+Planning Time: 0.739 ms
+Execution Time: 0.174 ms
+=== R04 run 3 ===
+Sort  (cost=41.03..41.04 rows=3 width=48) (actual time=0.141..0.143 rows=12 loops=1)
+  Sort Key: c.created_at
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=49
+  ->  GroupAggregate  (cost=40.95..41.00 rows=3 width=48) (actual time=0.113..0.121 rows=12 loops=1)
+        Group Key: c.comment_id
+        Buffers: shared hit=46
+        ->  Sort  (cost=40.95..40.96 rows=3 width=48) (actual time=0.109..0.110 rows=12 loops=1)
+              Sort Key: c.comment_id
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=46
+              ->  Nested Loop Left Join  (cost=4.61..40.93 rows=3 width=48) (actual time=0.026..0.093 rows=12 loops=1)
+                    Buffers: shared hit=43
+                    ->  Bitmap Heap Scan on comments c  (cost=4.32..15.96 rows=3 width=40) (actual time=0.020..0.054 rows=12 loops=1)
+                          Recheck Cond: (post_id = 59689)
+                          Filter: ((parent_comment_id IS NULL) AND (NOT is_hidden))
+                          Rows Removed by Filter: 1
+                          Heap Blocks: exact=13
+                          Buffers: shared hit=18
+                          ->  Bitmap Index Scan on idx_comments_post  (cost=0.00..4.32 rows=3 width=0) (actual time=0.013..0.013 rows=13 loops=1)
+                                Index Cond: (post_id = 59689)
+                                Buffers: shared hit=5
+                    ->  Index Scan using idx_comments_parent on comments r  (cost=0.29..8.31 rows=1 width=16) (actual time=0.003..0.003 rows=0 loops=12)
+                          Index Cond: (parent_comment_id = c.comment_id)
+                          Buffers: shared hit=25
+Planning:
+  Buffers: shared hit=181
+Planning Time: 1.446 ms
+Execution Time: 0.205 ms

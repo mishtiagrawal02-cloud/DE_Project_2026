@@ -1,0 +1,87 @@
+=== R15 run 1 ===
+Sort  (cost=7498.08..7507.42 rows=3735 width=36) (actual time=47.239..47.242 rows=136 loops=1)
+  Sort Key: u.user_id
+  Sort Method: quicksort  Memory: 33kB
+  Buffers: shared hit=2748
+  ->  HashAggregate  (cost=7229.54..7276.47 rows=3735 width=36) (actual time=47.063..47.211 rows=136 loops=1)
+        Group Key: u.user_id
+        Filter: (u.followers_count <> count(f.follower_id))
+        Batches: 1  Memory Usage: 721kB
+        Rows Removed by Filter: 3135
+        Buffers: shared hit=2745
+        ->  Hash Right Join  (cost=1006.36..7081.73 rows=29563 width=36) (actual time=4.602..36.788 rows=75254 loops=1)
+              Hash Cond: (f.followee_id = u.user_id)
+              Buffers: shared hit=2745
+              ->  Seq Scan on follows f  (cost=0.00..5416.35 rows=251020 width=16) (actual time=0.022..14.798 rows=250729 loops=1)
+                    Filter: ((status)::text = 'ACCEPTED'::text)
+                    Rows Removed by Filter: 7859
+                    Buffers: shared hit=2184
+              ->  Hash  (cost=959.44..959.44 rows=3754 width=28) (actual time=4.568..4.568 rows=3271 loops=1)
+                    Buckets: 4096  Batches: 1  Memory Usage: 230kB
+                    Buffers: shared hit=561
+                    ->  Seq Scan on users u  (cost=0.00..959.44 rows=3754 width=28) (actual time=0.006..4.087 rows=3271 loops=1)
+                          Filter: (is_verified OR ((account_type)::text = 'CREATOR'::text))
+                          Rows Removed by Filter: 26729
+                          Buffers: shared hit=561
+Planning:
+  Buffers: shared hit=187
+Planning Time: 0.969 ms
+Execution Time: 47.327 ms
+=== R15 run 2 ===
+Sort  (cost=7498.08..7507.42 rows=3735 width=36) (actual time=53.584..53.591 rows=136 loops=1)
+  Sort Key: u.user_id
+  Sort Method: quicksort  Memory: 33kB
+  Buffers: shared hit=2748
+  ->  HashAggregate  (cost=7229.54..7276.47 rows=3735 width=36) (actual time=53.395..53.553 rows=136 loops=1)
+        Group Key: u.user_id
+        Filter: (u.followers_count <> count(f.follower_id))
+        Batches: 1  Memory Usage: 721kB
+        Rows Removed by Filter: 3135
+        Buffers: shared hit=2745
+        ->  Hash Right Join  (cost=1006.36..7081.73 rows=29563 width=36) (actual time=4.286..43.958 rows=75254 loops=1)
+              Hash Cond: (f.followee_id = u.user_id)
+              Buffers: shared hit=2745
+              ->  Seq Scan on follows f  (cost=0.00..5416.35 rows=251020 width=16) (actual time=0.033..17.085 rows=250729 loops=1)
+                    Filter: ((status)::text = 'ACCEPTED'::text)
+                    Rows Removed by Filter: 7859
+                    Buffers: shared hit=2184
+              ->  Hash  (cost=959.44..959.44 rows=3754 width=28) (actual time=4.245..4.245 rows=3271 loops=1)
+                    Buckets: 4096  Batches: 1  Memory Usage: 230kB
+                    Buffers: shared hit=561
+                    ->  Seq Scan on users u  (cost=0.00..959.44 rows=3754 width=28) (actual time=0.004..3.660 rows=3271 loops=1)
+                          Filter: (is_verified OR ((account_type)::text = 'CREATOR'::text))
+                          Rows Removed by Filter: 26729
+                          Buffers: shared hit=561
+Planning:
+  Buffers: shared hit=187
+Planning Time: 0.649 ms
+Execution Time: 53.648 ms
+=== R15 run 3 ===
+Sort  (cost=7498.08..7507.42 rows=3735 width=36) (actual time=38.922..38.925 rows=136 loops=1)
+  Sort Key: u.user_id
+  Sort Method: quicksort  Memory: 33kB
+  Buffers: shared hit=2748
+  ->  HashAggregate  (cost=7229.54..7276.47 rows=3735 width=36) (actual time=38.756..38.901 rows=136 loops=1)
+        Group Key: u.user_id
+        Filter: (u.followers_count <> count(f.follower_id))
+        Batches: 1  Memory Usage: 721kB
+        Rows Removed by Filter: 3135
+        Buffers: shared hit=2745
+        ->  Hash Right Join  (cost=1006.36..7081.73 rows=29563 width=36) (actual time=2.280..32.703 rows=75254 loops=1)
+              Hash Cond: (f.followee_id = u.user_id)
+              Buffers: shared hit=2745
+              ->  Seq Scan on follows f  (cost=0.00..5416.35 rows=251020 width=16) (actual time=0.007..14.692 rows=250729 loops=1)
+                    Filter: ((status)::text = 'ACCEPTED'::text)
+                    Rows Removed by Filter: 7859
+                    Buffers: shared hit=2184
+              ->  Hash  (cost=959.44..959.44 rows=3754 width=28) (actual time=2.266..2.266 rows=3271 loops=1)
+                    Buckets: 4096  Batches: 1  Memory Usage: 230kB
+                    Buffers: shared hit=561
+                    ->  Seq Scan on users u  (cost=0.00..959.44 rows=3754 width=28) (actual time=0.003..2.078 rows=3271 loops=1)
+                          Filter: (is_verified OR ((account_type)::text = 'CREATOR'::text))
+                          Rows Removed by Filter: 26729
+                          Buffers: shared hit=561
+Planning:
+  Buffers: shared hit=187
+Planning Time: 0.427 ms
+Execution Time: 38.977 ms

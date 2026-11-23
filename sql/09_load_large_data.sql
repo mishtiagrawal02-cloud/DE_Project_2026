@@ -1,0 +1,9 @@
+\copy instagram.users FROM 'large_data/users.csv' WITH (FORMAT CSV, HEADER TRUE, NULL '');
+\copy instagram.hashtags FROM 'large_data/hashtags.csv' WITH (FORMAT CSV, HEADER TRUE, NULL '');
+\copy instagram.posts FROM 'large_data/posts.csv' WITH (FORMAT CSV, HEADER TRUE, NULL '');
+\copy instagram.follows FROM 'large_data/follows.csv' WITH (FORMAT CSV, HEADER TRUE, NULL '');
+\copy instagram.post_hashtags FROM 'large_data/post_hashtags.csv' WITH (FORMAT CSV, HEADER TRUE, NULL '');
+\copy instagram.post_media FROM 'large_data/post_media.csv' WITH (FORMAT CSV, HEADER TRUE, NULL '');
+\copy instagram.likes FROM 'large_data/likes.csv' WITH (FORMAT CSV, HEADER TRUE, NULL '');
+\copy instagram.comments FROM 'large_data/comments.csv' WITH (FORMAT CSV, HEADER TRUE, NULL '');
+\copy instagram.stories FROM 'large_data/stories.csv' WITH (FORMAT CSV, HEADER TRUE, NULL '');

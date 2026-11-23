@@ -1,0 +1,117 @@
+=== R15 run 1 ===
+Sort  (cost=114426.34..114592.92 rows=66632 width=37) (actual time=259.410..259.535 rows=2435 loops=1)
+  Sort Key: u.user_id
+  Sort Method: quicksort  Memory: 251kB
+  Buffers: shared hit=6680 read=46857 written=141, temp read=98 written=199
+  ->  Finalize HashAggregate  (cost=106427.22..107264.31 rows=66632 width=37) (actual time=254.744..259.265 rows=2435 loops=1)
+        Group Key: u.user_id
+        Filter: (u.followers_count <> count(f.follower_id))
+        Batches: 5  Memory Usage: 8241kB  Disk Usage: 1032kB
+        Rows Removed by Filter: 57816
+        Buffers: shared hit=6677 read=46857 written=141, temp read=98 written=199
+        ->  Gather  (cost=91694.48..105757.55 rows=133934 width=37) (actual time=231.835..238.318 rows=146106 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=6677 read=46857 written=141
+              ->  Partial HashAggregate  (cost=90694.48..91364.15 rows=66967 width=37) (actual time=230.386..233.483 rows=48702 loops=3)
+                    Group Key: u.user_id
+                    Batches: 1  Memory Usage: 6161kB
+                    Buffers: shared hit=6677 read=46857 written=141
+                    Worker 0:  Batches: 1  Memory Usage: 6161kB
+                    Worker 1:  Batches: 1  Memory Usage: 6417kB
+                    ->  Parallel Hash Right Join  (cost=13665.79..89532.04 rows=232488 width=37) (actual time=22.526..197.180 rows=296555 loops=3)
+                          Hash Cond: (f.followee_id = u.user_id)
+                          Buffers: shared hit=6677 read=46857 written=141
+                          ->  Parallel Seq Scan on follows f  (cost=0.00..70398.33 rows=2083006 width=16) (actual time=0.054..88.027 rows=1669401 loops=3)
+                                Filter: ((status)::text = 'ACCEPTED'::text)
+                                Rows Removed by Filter: 62588
+                                Buffers: shared hit=606 read=42730 written=68
+                          ->  Parallel Hash  (cost=13317.00..13317.00 rows=27903 width=29) (actual time=22.407..22.407 rows=20084 loops=3)
+                                Buckets: 131072  Batches: 1  Memory Usage: 4896kB
+                                Buffers: shared hit=6065 read=4127 written=73
+                                ->  Parallel Seq Scan on users u  (cost=0.00..13317.00 rows=27903 width=29) (actual time=0.037..20.381 rows=20084 loops=3)
+                                      Filter: (is_verified OR ((account_type)::text = 'CREATOR'::text))
+                                      Rows Removed by Filter: 179916
+                                      Buffers: shared hit=6065 read=4127 written=73
+Planning:
+  Buffers: shared hit=190
+Planning Time: 0.359 ms
+Execution Time: 260.729 ms
+=== R15 run 2 ===
+Sort  (cost=114426.34..114592.92 rows=66632 width=37) (actual time=252.009..252.143 rows=2435 loops=1)
+  Sort Key: u.user_id
+  Sort Method: quicksort  Memory: 251kB
+  Buffers: shared hit=6872 read=46665, temp read=98 written=167
+  ->  Finalize HashAggregate  (cost=106427.22..107264.31 rows=66632 width=37) (actual time=247.197..251.868 rows=2435 loops=1)
+        Group Key: u.user_id
+        Filter: (u.followers_count <> count(f.follower_id))
+        Batches: 5  Memory Usage: 8241kB  Disk Usage: 784kB
+        Rows Removed by Filter: 57816
+        Buffers: shared hit=6869 read=46665, temp read=98 written=167
+        ->  Gather  (cost=91694.48..105757.55 rows=133934 width=37) (actual time=223.137..229.741 rows=145816 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=6869 read=46665
+              ->  Partial HashAggregate  (cost=90694.48..91364.15 rows=66967 width=37) (actual time=221.985..225.300 rows=48605 loops=3)
+                    Group Key: u.user_id
+                    Batches: 1  Memory Usage: 6161kB
+                    Buffers: shared hit=6869 read=46665
+                    Worker 0:  Batches: 1  Memory Usage: 6161kB
+                    Worker 1:  Batches: 1  Memory Usage: 6417kB
+                    ->  Parallel Hash Right Join  (cost=13665.79..89532.04 rows=232488 width=37) (actual time=15.799..189.979 rows=296555 loops=3)
+                          Hash Cond: (f.followee_id = u.user_id)
+                          Buffers: shared hit=6869 read=46665
+                          ->  Parallel Seq Scan on follows f  (cost=0.00..70398.33 rows=2083006 width=16) (actual time=0.042..88.974 rows=1669401 loops=3)
+                                Filter: ((status)::text = 'ACCEPTED'::text)
+                                Rows Removed by Filter: 62588
+                                Buffers: shared hit=702 read=42634
+                          ->  Parallel Hash  (cost=13317.00..13317.00 rows=27903 width=29) (actual time=15.694..15.694 rows=20084 loops=3)
+                                Buckets: 131072  Batches: 1  Memory Usage: 4896kB
+                                Buffers: shared hit=6161 read=4031
+                                ->  Parallel Seq Scan on users u  (cost=0.00..13317.00 rows=27903 width=29) (actual time=0.011..14.155 rows=20084 loops=3)
+                                      Filter: (is_verified OR ((account_type)::text = 'CREATOR'::text))
+                                      Rows Removed by Filter: 179916
+                                      Buffers: shared hit=6161 read=4031
+Planning:
+  Buffers: shared hit=190
+Planning Time: 0.391 ms
+Execution Time: 252.933 ms
+=== R15 run 3 ===
+Sort  (cost=114426.34..114592.92 rows=66632 width=37) (actual time=248.281..248.419 rows=2435 loops=1)
+  Sort Key: u.user_id
+  Sort Method: quicksort  Memory: 251kB
+  Buffers: shared hit=7064 read=46473, temp read=92 written=162
+  ->  Finalize HashAggregate  (cost=106427.22..107264.31 rows=66632 width=37) (actual time=243.578..248.155 rows=2435 loops=1)
+        Group Key: u.user_id
+        Filter: (u.followers_count <> count(f.follower_id))
+        Batches: 5  Memory Usage: 8241kB  Disk Usage: 760kB
+        Rows Removed by Filter: 57816
+        Buffers: shared hit=7061 read=46473, temp read=92 written=162
+        ->  Gather  (cost=91694.48..105757.55 rows=133934 width=37) (actual time=221.976..228.349 rows=145861 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=7061 read=46473
+              ->  Partial HashAggregate  (cost=90694.48..91364.15 rows=66967 width=37) (actual time=219.988..222.915 rows=48620 loops=3)
+                    Group Key: u.user_id
+                    Batches: 1  Memory Usage: 6417kB
+                    Buffers: shared hit=7061 read=46473
+                    Worker 0:  Batches: 1  Memory Usage: 6161kB
+                    Worker 1:  Batches: 1  Memory Usage: 6161kB
+                    ->  Parallel Hash Right Join  (cost=13665.79..89532.04 rows=232488 width=37) (actual time=15.694..187.618 rows=296555 loops=3)
+                          Hash Cond: (f.followee_id = u.user_id)
+                          Buffers: shared hit=7061 read=46473
+                          ->  Parallel Seq Scan on follows f  (cost=0.00..70398.33 rows=2083006 width=16) (actual time=0.041..85.378 rows=1669401 loops=3)
+                                Filter: ((status)::text = 'ACCEPTED'::text)
+                                Rows Removed by Filter: 62588
+                                Buffers: shared hit=798 read=42538
+                          ->  Parallel Hash  (cost=13317.00..13317.00 rows=27903 width=29) (actual time=15.597..15.597 rows=20084 loops=3)
+                                Buckets: 131072  Batches: 1  Memory Usage: 4896kB
+                                Buffers: shared hit=6257 read=3935
+                                ->  Parallel Seq Scan on users u  (cost=0.00..13317.00 rows=27903 width=29) (actual time=0.010..14.077 rows=20084 loops=3)
+                                      Filter: (is_verified OR ((account_type)::text = 'CREATOR'::text))
+                                      Rows Removed by Filter: 179916
+                                      Buffers: shared hit=6257 read=3935
+Planning:
+  Buffers: shared hit=190
+Planning Time: 0.411 ms
+Execution Time: 249.007 ms

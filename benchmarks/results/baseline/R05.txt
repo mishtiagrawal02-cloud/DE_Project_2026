@@ -1,0 +1,90 @@
+=== R05 run 1 ===
+Limit  (cost=3809.98..3810.05 rows=30 width=20) (actual time=21.084..21.088 rows=30 loops=1)
+  Buffers: shared hit=11668
+  ->  Sort  (cost=3809.98..3810.38 rows=163 width=20) (actual time=21.084..21.086 rows=30 loops=1)
+        Sort Key: p.like_count DESC
+        Sort Method: top-N heapsort  Memory: 28kB
+        Buffers: shared hit=11668
+        ->  Nested Loop  (cost=1.93..3805.16 rows=163 width=20) (actual time=20.336..21.052 rows=198 loops=1)
+              Buffers: shared hit=11665
+              ->  Hash Join  (cost=1.64..2792.76 rows=3000 width=8) (actual time=0.038..15.435 rows=3600 loops=1)
+                    Hash Cond: (ph.hashtag_id = h.hashtag_id)
+                    Buffers: shared hit=865
+                    ->  Seq Scan on post_hashtags ph  (cost=0.00..2364.00 rows=150000 width=16) (actual time=0.005..8.007 rows=150000 loops=1)
+                          Buffers: shared hit=864
+                    ->  Hash  (cost=1.62..1.62 rows=1 width=8) (actual time=0.017..0.017 rows=1 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on hashtags h  (cost=0.00..1.62 rows=1 width=8) (actual time=0.008..0.012 rows=1 loops=1)
+                                Filter: ((tag)::text = 'travel'::text)
+                                Rows Removed by Filter: 49
+                                Buffers: shared hit=1
+              ->  Index Scan using posts_pkey on posts p  (cost=0.29..0.34 rows=1 width=20) (actual time=0.001..0.001 rows=0 loops=3600)
+                    Index Cond: (post_id = ph.post_id)
+                    Filter: (created_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                    Rows Removed by Filter: 1
+                    Buffers: shared hit=10800
+Planning:
+  Buffers: shared hit=273
+Planning Time: 1.691 ms
+Execution Time: 21.151 ms
+=== R05 run 2 ===
+Limit  (cost=3809.98..3810.05 rows=30 width=20) (actual time=17.868..17.871 rows=30 loops=1)
+  Buffers: shared hit=11668
+  ->  Sort  (cost=3809.98..3810.38 rows=163 width=20) (actual time=17.866..17.868 rows=30 loops=1)
+        Sort Key: p.like_count DESC
+        Sort Method: top-N heapsort  Memory: 28kB
+        Buffers: shared hit=11668
+        ->  Nested Loop  (cost=1.93..3805.16 rows=163 width=20) (actual time=17.011..17.842 rows=198 loops=1)
+              Buffers: shared hit=11665
+              ->  Hash Join  (cost=1.64..2792.76 rows=3000 width=8) (actual time=0.016..13.274 rows=3600 loops=1)
+                    Hash Cond: (ph.hashtag_id = h.hashtag_id)
+                    Buffers: shared hit=865
+                    ->  Seq Scan on post_hashtags ph  (cost=0.00..2364.00 rows=150000 width=16) (actual time=0.003..6.734 rows=150000 loops=1)
+                          Buffers: shared hit=864
+                    ->  Hash  (cost=1.62..1.62 rows=1 width=8) (actual time=0.008..0.008 rows=1 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on hashtags h  (cost=0.00..1.62 rows=1 width=8) (actual time=0.003..0.005 rows=1 loops=1)
+                                Filter: ((tag)::text = 'travel'::text)
+                                Rows Removed by Filter: 49
+                                Buffers: shared hit=1
+              ->  Index Scan using posts_pkey on posts p  (cost=0.29..0.34 rows=1 width=20) (actual time=0.001..0.001 rows=0 loops=3600)
+                    Index Cond: (post_id = ph.post_id)
+                    Filter: (created_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                    Rows Removed by Filter: 1
+                    Buffers: shared hit=10800
+Planning:
+  Buffers: shared hit=273
+Planning Time: 0.639 ms
+Execution Time: 17.898 ms
+=== R05 run 3 ===
+Limit  (cost=3809.98..3810.05 rows=30 width=20) (actual time=17.004..17.007 rows=30 loops=1)
+  Buffers: shared hit=11668
+  ->  Sort  (cost=3809.98..3810.38 rows=163 width=20) (actual time=17.003..17.005 rows=30 loops=1)
+        Sort Key: p.like_count DESC
+        Sort Method: top-N heapsort  Memory: 28kB
+        Buffers: shared hit=11668
+        ->  Nested Loop  (cost=1.93..3805.16 rows=163 width=20) (actual time=16.222..16.973 rows=198 loops=1)
+              Buffers: shared hit=11665
+              ->  Hash Join  (cost=1.64..2792.76 rows=3000 width=8) (actual time=0.020..12.422 rows=3600 loops=1)
+                    Hash Cond: (ph.hashtag_id = h.hashtag_id)
+                    Buffers: shared hit=865
+                    ->  Seq Scan on post_hashtags ph  (cost=0.00..2364.00 rows=150000 width=16) (actual time=0.003..5.561 rows=150000 loops=1)
+                          Buffers: shared hit=864
+                    ->  Hash  (cost=1.62..1.62 rows=1 width=8) (actual time=0.009..0.009 rows=1 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on hashtags h  (cost=0.00..1.62 rows=1 width=8) (actual time=0.003..0.005 rows=1 loops=1)
+                                Filter: ((tag)::text = 'travel'::text)
+                                Rows Removed by Filter: 49
+                                Buffers: shared hit=1
+              ->  Index Scan using posts_pkey on posts p  (cost=0.29..0.34 rows=1 width=20) (actual time=0.001..0.001 rows=0 loops=3600)
+                    Index Cond: (post_id = ph.post_id)
+                    Filter: (created_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                    Rows Removed by Filter: 1
+                    Buffers: shared hit=10800
+Planning:
+  Buffers: shared hit=273
+Planning Time: 0.561 ms
+Execution Time: 17.031 ms

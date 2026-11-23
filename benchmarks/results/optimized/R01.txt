@@ -1,0 +1,78 @@
+=== R01 run 1 ===
+Limit  (cost=169.86..169.94 rows=30 width=68) (actual time=1.375..1.379 rows=30 loops=1)
+  Buffers: shared hit=262
+  ->  Sort  (cost=169.86..170.25 rows=156 width=68) (actual time=1.373..1.376 rows=30 loops=1)
+        Sort Key: p.created_at DESC
+        Sort Method: top-N heapsort  Memory: 32kB
+        Buffers: shared hit=262
+        ->  Nested Loop  (cost=4.73..165.25 rows=156 width=68) (actual time=0.134..1.242 rows=235 loops=1)
+              Buffers: shared hit=259
+              ->  Index Scan using follows_pkey on follows f  (cost=0.42..22.60 rows=9 width=8) (actual time=0.058..0.063 rows=14 loops=1)
+                    Index Cond: (follower_id = 1042)
+                    Filter: ((status)::text = 'ACCEPTED'::text)
+                    Buffers: shared hit=7
+              ->  Bitmap Heap Scan on posts p  (cost=4.31..15.82 rows=3 width=68) (actual time=0.013..0.080 rows=17 loops=14)
+                    Recheck Cond: (user_id = f.followee_id)
+                    Filter: (NOT is_archived)
+                    Rows Removed by Filter: 0
+                    Heap Blocks: exact=223
+                    Buffers: shared hit=252
+                    ->  Bitmap Index Scan on idx_posts_user_created  (cost=0.00..4.31 rows=3 width=0) (actual time=0.007..0.007 rows=17 loops=14)
+                          Index Cond: (user_id = f.followee_id)
+                          Buffers: shared hit=29
+Planning:
+  Buffers: shared hit=294
+Planning Time: 3.086 ms
+Execution Time: 1.447 ms
+=== R01 run 2 ===
+Limit  (cost=169.86..169.94 rows=30 width=68) (actual time=1.233..1.241 rows=30 loops=1)
+  Buffers: shared hit=262
+  ->  Sort  (cost=169.86..170.25 rows=156 width=68) (actual time=1.232..1.235 rows=30 loops=1)
+        Sort Key: p.created_at DESC
+        Sort Method: top-N heapsort  Memory: 32kB
+        Buffers: shared hit=262
+        ->  Nested Loop  (cost=4.73..165.25 rows=156 width=68) (actual time=0.118..1.072 rows=235 loops=1)
+              Buffers: shared hit=259
+              ->  Index Scan using follows_pkey on follows f  (cost=0.42..22.60 rows=9 width=8) (actual time=0.057..0.065 rows=14 loops=1)
+                    Index Cond: (follower_id = 1042)
+                    Filter: ((status)::text = 'ACCEPTED'::text)
+                    Buffers: shared hit=7
+              ->  Bitmap Heap Scan on posts p  (cost=4.31..15.82 rows=3 width=68) (actual time=0.016..0.065 rows=17 loops=14)
+                    Recheck Cond: (user_id = f.followee_id)
+                    Filter: (NOT is_archived)
+                    Rows Removed by Filter: 0
+                    Heap Blocks: exact=223
+                    Buffers: shared hit=252
+                    ->  Bitmap Index Scan on idx_posts_user_created  (cost=0.00..4.31 rows=3 width=0) (actual time=0.009..0.009 rows=17 loops=14)
+                          Index Cond: (user_id = f.followee_id)
+                          Buffers: shared hit=29
+Planning:
+  Buffers: shared hit=294
+Planning Time: 1.763 ms
+Execution Time: 1.308 ms
+=== R01 run 3 ===
+Limit  (cost=169.86..169.94 rows=30 width=68) (actual time=1.315..1.321 rows=30 loops=1)
+  Buffers: shared hit=262
+  ->  Sort  (cost=169.86..170.25 rows=156 width=68) (actual time=1.313..1.317 rows=30 loops=1)
+        Sort Key: p.created_at DESC
+        Sort Method: top-N heapsort  Memory: 32kB
+        Buffers: shared hit=262
+        ->  Nested Loop  (cost=4.73..165.25 rows=156 width=68) (actual time=0.123..1.149 rows=235 loops=1)
+              Buffers: shared hit=259
+              ->  Index Scan using follows_pkey on follows f  (cost=0.42..22.60 rows=9 width=8) (actual time=0.058..0.067 rows=14 loops=1)
+                    Index Cond: (follower_id = 1042)
+                    Filter: ((status)::text = 'ACCEPTED'::text)
+                    Buffers: shared hit=7
+              ->  Bitmap Heap Scan on posts p  (cost=4.31..15.82 rows=3 width=68) (actual time=0.016..0.070 rows=17 loops=14)
+                    Recheck Cond: (user_id = f.followee_id)
+                    Filter: (NOT is_archived)
+                    Rows Removed by Filter: 0
+                    Heap Blocks: exact=223
+                    Buffers: shared hit=252
+                    ->  Bitmap Index Scan on idx_posts_user_created  (cost=0.00..4.31 rows=3 width=0) (actual time=0.009..0.009 rows=17 loops=14)
+                          Index Cond: (user_id = f.followee_id)
+                          Buffers: shared hit=29
+Planning:
+  Buffers: shared hit=294
+Planning Time: 2.188 ms
+Execution Time: 1.441 ms

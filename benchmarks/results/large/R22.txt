@@ -1,0 +1,63 @@
+=== R22 run 1 ===
+Limit  (cost=45314.49..45317.41 rows=25 width=48) (actual time=51.853..52.729 rows=25 loops=1)
+  Buffers: shared hit=74 read=30224
+  ->  Gather Merge  (cost=45139.48..50846.75 rows=48916 width=48) (actual time=51.693..52.697 rows=1525 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=74 read=30224
+        ->  Sort  (cost=44139.46..44200.60 rows=24458 width=48) (actual time=50.127..50.166 rows=997 loops=3)
+              Sort Key: created_at DESC
+              Sort Method: top-N heapsort  Memory: 348kB
+              Buffers: shared hit=74 read=30224
+              Worker 0:  Sort Method: top-N heapsort  Memory: 344kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 348kB
+              ->  Parallel Seq Scan on comments  (cost=0.00..42724.00 rows=24458 width=48) (actual time=0.025..47.967 rows=20024 loops=3)
+                    Filter: is_hidden
+                    Rows Removed by Filter: 979976
+                    Buffers: shared read=30224
+Planning:
+  Buffers: shared hit=117 read=2
+Planning Time: 0.255 ms
+Execution Time: 52.745 ms
+=== R22 run 2 ===
+Limit  (cost=45314.49..45317.41 rows=25 width=48) (actual time=45.931..46.826 rows=25 loops=1)
+  Buffers: shared hit=170 read=30128
+  ->  Gather Merge  (cost=45139.48..50846.75 rows=48916 width=48) (actual time=45.791..46.796 rows=1525 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=170 read=30128
+        ->  Sort  (cost=44139.46..44200.60 rows=24458 width=48) (actual time=44.668..44.701 rows=1026 loops=3)
+              Sort Key: created_at DESC
+              Sort Method: top-N heapsort  Memory: 345kB
+              Buffers: shared hit=170 read=30128
+              Worker 0:  Sort Method: top-N heapsort  Memory: 347kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 346kB
+              ->  Parallel Seq Scan on comments  (cost=0.00..42724.00 rows=24458 width=48) (actual time=0.024..42.605 rows=20024 loops=3)
+                    Filter: is_hidden
+                    Rows Removed by Filter: 979976
+                    Buffers: shared hit=96 read=30128
+Planning:
+  Buffers: shared hit=119
+Planning Time: 0.203 ms
+Execution Time: 46.840 ms
+=== R22 run 3 ===
+Limit  (cost=45314.49..45317.41 rows=25 width=48) (actual time=46.572..47.493 rows=25 loops=1)
+  Buffers: shared hit=266 read=30032
+  ->  Gather Merge  (cost=45139.48..50846.75 rows=48916 width=48) (actual time=46.422..47.459 rows=1525 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=266 read=30032
+        ->  Sort  (cost=44139.46..44200.60 rows=24458 width=48) (actual time=45.183..45.217 rows=1025 loops=3)
+              Sort Key: created_at DESC
+              Sort Method: top-N heapsort  Memory: 347kB
+              Buffers: shared hit=266 read=30032
+              Worker 0:  Sort Method: top-N heapsort  Memory: 350kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 345kB
+              ->  Parallel Seq Scan on comments  (cost=0.00..42724.00 rows=24458 width=48) (actual time=0.020..43.142 rows=20024 loops=3)
+                    Filter: is_hidden
+                    Rows Removed by Filter: 979976
+                    Buffers: shared hit=192 read=30032
+Planning:
+  Buffers: shared hit=119
+Planning Time: 0.196 ms
+Execution Time: 47.507 ms

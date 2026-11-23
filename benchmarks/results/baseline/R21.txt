@@ -1,0 +1,93 @@
+=== R21 run 1 ===
+Gather Merge  (cost=5527.83..5528.52 rows=6 width=8) (actual time=10.133..11.451 rows=81 loops=1)
+  Workers Planned: 1
+  Workers Launched: 1
+  Buffers: shared hit=5799
+  ->  Sort  (cost=4527.82..4527.84 rows=6 width=8) (actual time=8.982..8.983 rows=40 loops=2)
+        Sort Key: f.follower_id
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=5799
+        Worker 0:  Sort Method: quicksort  Memory: 25kB
+        ->  Nested Loop Anti Join  (cost=0.71..4527.75 rows=6 width=8) (actual time=0.139..8.969 rows=40 loops=2)
+              Buffers: shared hit=5791
+              ->  Parallel Seq Scan on follows f  (cost=0.00..4465.66 rows=6 width=8) (actual time=0.072..6.635 rows=40 loops=2)
+                    Filter: ((followee_id = 217) AND ((status)::text = 'ACCEPTED'::text))
+                    Rows Removed by Filter: 129254
+                    Buffers: shared hit=2184
+              ->  Nested Loop  (cost=0.71..10.34 rows=1 width=8) (actual time=0.057..0.057 rows=0 loops=81)
+                    Buffers: shared hit=3607
+                    ->  Index Only Scan using likes_pkey on likes l  (cost=0.42..5.53 rows=15 width=16) (actual time=0.019..0.020 rows=14 loops=81)
+                          Index Cond: (user_id = f.follower_id)
+                          Heap Fetches: 0
+                          Buffers: shared hit=246
+                    ->  Index Scan using posts_pkey on posts p  (cost=0.29..0.32 rows=1 width=8) (actual time=0.003..0.003 rows=0 loops=1120)
+                          Index Cond: (post_id = l.post_id)
+                          Filter: (user_id = 217)
+                          Rows Removed by Filter: 1
+                          Buffers: shared hit=3361
+Planning:
+  Buffers: shared hit=173
+Planning Time: 0.499 ms
+Execution Time: 11.482 ms
+=== R21 run 2 ===
+Gather Merge  (cost=5527.83..5528.52 rows=6 width=8) (actual time=8.282..9.445 rows=81 loops=1)
+  Workers Planned: 1
+  Workers Launched: 1
+  Buffers: shared hit=5799
+  ->  Sort  (cost=4527.82..4527.84 rows=6 width=8) (actual time=7.274..7.276 rows=40 loops=2)
+        Sort Key: f.follower_id
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=5799
+        Worker 0:  Sort Method: quicksort  Memory: 25kB
+        ->  Nested Loop Anti Join  (cost=0.71..4527.75 rows=6 width=8) (actual time=0.224..7.263 rows=40 loops=2)
+              Buffers: shared hit=5791
+              ->  Parallel Seq Scan on follows f  (cost=0.00..4465.66 rows=6 width=8) (actual time=0.139..5.726 rows=40 loops=2)
+                    Filter: ((followee_id = 217) AND ((status)::text = 'ACCEPTED'::text))
+                    Rows Removed by Filter: 129254
+                    Buffers: shared hit=2184
+              ->  Nested Loop  (cost=0.71..10.34 rows=1 width=8) (actual time=0.038..0.038 rows=0 loops=81)
+                    Buffers: shared hit=3607
+                    ->  Index Only Scan using likes_pkey on likes l  (cost=0.42..5.53 rows=15 width=16) (actual time=0.004..0.005 rows=14 loops=81)
+                          Index Cond: (user_id = f.follower_id)
+                          Heap Fetches: 0
+                          Buffers: shared hit=246
+                    ->  Index Scan using posts_pkey on posts p  (cost=0.29..0.32 rows=1 width=8) (actual time=0.002..0.002 rows=0 loops=1120)
+                          Index Cond: (post_id = l.post_id)
+                          Filter: (user_id = 217)
+                          Rows Removed by Filter: 1
+                          Buffers: shared hit=3361
+Planning:
+  Buffers: shared hit=173
+Planning Time: 0.448 ms
+Execution Time: 9.475 ms
+=== R21 run 3 ===
+Gather Merge  (cost=5527.83..5528.52 rows=6 width=8) (actual time=8.589..9.839 rows=81 loops=1)
+  Workers Planned: 1
+  Workers Launched: 1
+  Buffers: shared hit=5799
+  ->  Sort  (cost=4527.82..4527.84 rows=6 width=8) (actual time=6.850..6.851 rows=40 loops=2)
+        Sort Key: f.follower_id
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=5799
+        Worker 0:  Sort Method: quicksort  Memory: 25kB
+        ->  Nested Loop Anti Join  (cost=0.71..4527.75 rows=6 width=8) (actual time=0.232..6.834 rows=40 loops=2)
+              Buffers: shared hit=5791
+              ->  Parallel Seq Scan on follows f  (cost=0.00..4465.66 rows=6 width=8) (actual time=0.100..5.379 rows=40 loops=2)
+                    Filter: ((followee_id = 217) AND ((status)::text = 'ACCEPTED'::text))
+                    Rows Removed by Filter: 129254
+                    Buffers: shared hit=2184
+              ->  Nested Loop  (cost=0.71..10.34 rows=1 width=8) (actual time=0.036..0.036 rows=0 loops=81)
+                    Buffers: shared hit=3607
+                    ->  Index Only Scan using likes_pkey on likes l  (cost=0.42..5.53 rows=15 width=16) (actual time=0.004..0.005 rows=14 loops=81)
+                          Index Cond: (user_id = f.follower_id)
+                          Heap Fetches: 0
+                          Buffers: shared hit=246
+                    ->  Index Scan using posts_pkey on posts p  (cost=0.29..0.32 rows=1 width=8) (actual time=0.002..0.002 rows=0 loops=1120)
+                          Index Cond: (post_id = l.post_id)
+                          Filter: (user_id = 217)
+                          Rows Removed by Filter: 1
+                          Buffers: shared hit=3361
+Planning:
+  Buffers: shared hit=173
+Planning Time: 0.430 ms
+Execution Time: 9.874 ms

@@ -1,0 +1,66 @@
+=== R09 run 1 ===
+Sort  (cost=5474.07..5474.08 rows=1 width=32) (actual time=17.798..20.326 rows=15 loops=1)
+  Sort Key: f.created_at DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=2232
+  ->  Nested Loop  (cost=1000.29..5474.06 rows=1 width=32) (actual time=3.454..20.280 rows=15 loops=1)
+        Buffers: shared hit=2229
+        ->  Gather  (cost=1000.00..5465.76 rows=1 width=16) (actual time=3.432..20.052 rows=15 loops=1)
+              Workers Planned: 1
+              Workers Launched: 1
+              Buffers: shared hit=2184
+              ->  Parallel Seq Scan on follows f  (cost=0.00..4465.66 rows=1 width=16) (actual time=2.837..15.302 rows=8 loops=2)
+                    Filter: ((followee_id = 338) AND ((status)::text = 'PENDING'::text))
+                    Rows Removed by Filter: 129286
+                    Buffers: shared hit=2184
+        ->  Index Scan using users_pkey on users u  (cost=0.29..8.30 rows=1 width=24) (actual time=0.010..0.010 rows=1 loops=15)
+              Index Cond: (user_id = f.follower_id)
+              Buffers: shared hit=45
+Planning:
+  Buffers: shared hit=255
+Planning Time: 1.383 ms
+Execution Time: 20.383 ms
+=== R09 run 2 ===
+Sort  (cost=5474.07..5474.08 rows=1 width=32) (actual time=13.746..15.410 rows=15 loops=1)
+  Sort Key: f.created_at DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=2232
+  ->  Nested Loop  (cost=1000.29..5474.06 rows=1 width=32) (actual time=2.544..15.368 rows=15 loops=1)
+        Buffers: shared hit=2229
+        ->  Gather  (cost=1000.00..5465.76 rows=1 width=16) (actual time=2.517..15.086 rows=15 loops=1)
+              Workers Planned: 1
+              Workers Launched: 1
+              Buffers: shared hit=2184
+              ->  Parallel Seq Scan on follows f  (cost=0.00..4465.66 rows=1 width=16) (actual time=1.831..10.728 rows=8 loops=2)
+                    Filter: ((followee_id = 338) AND ((status)::text = 'PENDING'::text))
+                    Rows Removed by Filter: 129286
+                    Buffers: shared hit=2184
+        ->  Index Scan using users_pkey on users u  (cost=0.29..8.30 rows=1 width=24) (actual time=0.016..0.016 rows=1 loops=15)
+              Index Cond: (user_id = f.follower_id)
+              Buffers: shared hit=45
+Planning:
+  Buffers: shared hit=255
+Planning Time: 1.129 ms
+Execution Time: 15.539 ms
+=== R09 run 3 ===
+Sort  (cost=5474.07..5474.08 rows=1 width=32) (actual time=7.285..8.125 rows=15 loops=1)
+  Sort Key: f.created_at DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=2232
+  ->  Nested Loop  (cost=1000.29..5474.06 rows=1 width=32) (actual time=1.358..8.107 rows=15 loops=1)
+        Buffers: shared hit=2229
+        ->  Gather  (cost=1000.00..5465.76 rows=1 width=16) (actual time=1.316..7.981 rows=15 loops=1)
+              Workers Planned: 1
+              Workers Launched: 1
+              Buffers: shared hit=2184
+              ->  Parallel Seq Scan on follows f  (cost=0.00..4465.66 rows=1 width=16) (actual time=0.854..5.601 rows=8 loops=2)
+                    Filter: ((followee_id = 338) AND ((status)::text = 'PENDING'::text))
+                    Rows Removed by Filter: 129286
+                    Buffers: shared hit=2184
+        ->  Index Scan using users_pkey on users u  (cost=0.29..8.30 rows=1 width=24) (actual time=0.008..0.008 rows=1 loops=15)
+              Index Cond: (user_id = f.follower_id)
+              Buffers: shared hit=45
+Planning:
+  Buffers: shared hit=255
+Planning Time: 0.553 ms
+Execution Time: 8.155 ms

@@ -1,0 +1,39 @@
+=== R16 run 1 ===
+Sort  (cost=1916.03..1916.20 rows=67 width=27) (actual time=11.066..11.068 rows=81 loops=1)
+  Sort Key: like_count DESC
+  Sort Method: quicksort  Memory: 28kB
+  Buffers: shared hit=867
+  ->  Seq Scan on posts  (cost=0.00..1914.00 rows=67 width=27) (actual time=10.729..11.052 rows=81 loops=1)
+        Filter: (((location_name)::text ~~* '%goa%'::text) AND (created_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (created_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+        Rows Removed by Filter: 59919
+        Buffers: shared hit=864
+Planning:
+  Buffers: shared hit=114
+Planning Time: 0.226 ms
+Execution Time: 11.085 ms
+=== R16 run 2 ===
+Sort  (cost=1916.03..1916.20 rows=67 width=27) (actual time=7.072..7.075 rows=81 loops=1)
+  Sort Key: like_count DESC
+  Sort Method: quicksort  Memory: 28kB
+  Buffers: shared hit=867
+  ->  Seq Scan on posts  (cost=0.00..1914.00 rows=67 width=27) (actual time=6.710..7.057 rows=81 loops=1)
+        Filter: (((location_name)::text ~~* '%goa%'::text) AND (created_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (created_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+        Rows Removed by Filter: 59919
+        Buffers: shared hit=864
+Planning:
+  Buffers: shared hit=114
+Planning Time: 0.208 ms
+Execution Time: 7.091 ms
+=== R16 run 3 ===
+Sort  (cost=1916.03..1916.20 rows=67 width=27) (actual time=6.566..6.567 rows=81 loops=1)
+  Sort Key: like_count DESC
+  Sort Method: quicksort  Memory: 28kB
+  Buffers: shared hit=867
+  ->  Seq Scan on posts  (cost=0.00..1914.00 rows=67 width=27) (actual time=6.092..6.547 rows=81 loops=1)
+        Filter: (((location_name)::text ~~* '%goa%'::text) AND (created_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (created_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+        Rows Removed by Filter: 59919
+        Buffers: shared hit=864
+Planning:
+  Buffers: shared hit=114
+Planning Time: 0.213 ms
+Execution Time: 6.585 ms

@@ -1,0 +1,81 @@
+=== W04 run 1 ===
+Update on users u  (cost=9656.24..426458.44 rows=0 width=0) (actual time=5657.831..5657.832 rows=0 loops=1)
+  Buffers: shared hit=2232421 read=3163559 dirtied=17494 written=16554
+  ->  Merge Join  (cost=9656.24..426458.44 rows=597000 width=50) (actual time=103.179..5270.242 rows=24000 loops=1)
+        Merge Cond: (s.user_id = u.user_id)
+        Join Filter: (u.followers_count <> COALESCE(s.n, '0'::bigint))
+        Rows Removed by Join Filter: 576000
+        Buffers: shared hit=1841957 read=3157864 written=16048
+        ->  Subquery Scan on s  (cost=9655.82..388677.31 rows=600000 width=56) (actual time=72.987..5158.013 rows=600000 loops=1)
+              Buffers: shared hit=1839924 read=3147914 written=15968
+              ->  GroupAggregate  (cost=9655.82..382677.31 rows=600000 width=16) (actual time=72.971..5116.102 rows=600000 loops=1)
+                    Group Key: uu.user_id
+                    Buffers: shared hit=1839924 read=3147914 written=15968
+                    ->  Merge Left Join  (cost=9655.82..351681.24 rows=4999214 width=16) (actual time=0.071..4948.018 rows=5020097 loops=1)
+                          Merge Cond: (uu.user_id = f.followee_id)
+                          Buffers: shared hit=1839924 read=3147914 written=15968
+                          ->  Index Only Scan using users_pkey on users uu  (cost=0.42..15614.43 rows=600000 width=8) (actual time=0.011..42.448 rows=600000 loops=1)
+                                Heap Fetches: 461304
+                                Buffers: shared hit=9983 read=2001 written=13
+                          ->  Index Scan using idx_follows_accepted_followee on follows f  (cost=0.43..272076.64 rows=4999214 width=16) (actual time=0.049..4651.425 rows=5008203 loops=1)
+                                Buffers: shared hit=1829941 read=3145913 written=15955
+        ->  Index Scan using users_pkey on users u  (cost=0.42..25788.62 rows=600000 width=18) (actual time=0.013..62.615 rows=600000 loops=1)
+              Buffers: shared hit=2033 read=9950 written=80
+Planning:
+  Buffers: shared hit=241 read=5
+Planning Time: 1.739 ms
+Execution Time: 5658.102 ms
+=== W04 run 2 ===
+Update on users u  (cost=9656.24..428896.49 rows=0 width=0) (actual time=5581.466..5581.466 rows=0 loops=1)
+  Buffers: shared hit=2397428 read=3162326 dirtied=17966 written=17140
+  ->  Merge Join  (cost=9656.24..428896.49 rows=619786 width=50) (actual time=71.719..5223.349 rows=24000 loops=1)
+        Merge Cond: (s.user_id = u.user_id)
+        Join Filter: (u.followers_count <> COALESCE(s.n, '0'::bigint))
+        Rows Removed by Join Filter: 576000
+        Buffers: shared hit=1939928 read=3156513 dirtied=10561 written=16672
+        ->  Subquery Scan on s  (cost=9655.82..389925.11 rows=622900 width=56) (actual time=46.562..5118.001 rows=600000 loops=1)
+              Buffers: shared hit=1878816 read=3156512 dirtied=10561 written=16672
+              ->  GroupAggregate  (cost=9655.82..383696.11 rows=622900 width=16) (actual time=46.551..5075.870 rows=600000 loops=1)
+                    Group Key: uu.user_id
+                    Buffers: shared hit=1878816 read=3156512 dirtied=10561 written=16672
+                    ->  Merge Left Join  (cost=9655.82..352471.04 rows=4999214 width=16) (actual time=0.016..4908.079 rows=5020097 loops=1)
+                          Merge Cond: (uu.user_id = f.followee_id)
+                          Buffers: shared hit=1878816 read=3156512 dirtied=10561 written=16672
+                          ->  Index Only Scan using users_pkey on users uu  (cost=0.42..16346.97 rows=622900 width=8) (actual time=0.003..75.310 rows=600000 loops=1)
+                                Heap Fetches: 623948
+                                Buffers: shared hit=46914 read=12560 dirtied=10561 written=85
+                          ->  Index Scan using idx_follows_accepted_followee on follows f  (cost=0.43..272076.64 rows=4999214 width=16) (actual time=0.013..4579.277 rows=5008203 loops=1)
+                                Buffers: shared hit=1831902 read=3143952 written=16587
+        ->  Index Scan using users_pkey on users u  (cost=0.42..26521.17 rows=622900 width=18) (actual time=0.011..55.012 rows=600000 loops=1)
+              Buffers: shared hit=61112 read=1
+Planning:
+  Buffers: shared hit=215 read=33 dirtied=1
+Planning Time: 0.633 ms
+Execution Time: 5581.586 ms
+=== W04 run 3 ===
+Update on users u  (cost=9656.24..431472.50 rows=0 width=0) (actual time=5537.467..5537.468 rows=0 loops=1)
+  Buffers: shared hit=2419975 read=3166113 dirtied=17817 written=17097
+  ->  Merge Join  (cost=9656.24..431472.50 rows=643861 width=50) (actual time=72.799..5178.714 rows=24000 loops=1)
+        Merge Cond: (s.user_id = u.user_id)
+        Join Filter: (u.followers_count <> COALESCE(s.n, '0'::bigint))
+        Rows Removed by Join Filter: 576000
+        Buffers: shared hit=1938053 read=3158048 dirtied=10412 written=16628
+        ->  Subquery Scan on s  (cost=9655.82..391243.51 rows=647096 width=56) (actual time=47.016..5074.697 rows=600000 loops=1)
+              Buffers: shared hit=1877111 read=3158047 dirtied=10412 written=16628
+              ->  GroupAggregate  (cost=9655.82..384772.55 rows=647096 width=16) (actual time=47.006..5033.048 rows=600000 loops=1)
+                    Group Key: uu.user_id
+                    Buffers: shared hit=1877111 read=3158047 dirtied=10412 written=16628
+                    ->  Merge Left Join  (cost=9655.82..353305.52 rows=4999214 width=16) (actual time=0.015..4866.205 rows=5020097 loops=1)
+                          Merge Cond: (uu.user_id = f.followee_id)
+                          Buffers: shared hit=1877111 read=3158047 dirtied=10412 written=16628
+                          ->  Index Only Scan using users_pkey on users uu  (cost=0.42..17120.96 rows=647096 width=8) (actual time=0.003..71.099 rows=600000 loops=1)
+                                Heap Fetches: 623863
+                                Buffers: shared hit=46951 read=12353 dirtied=10412 written=104
+                          ->  Index Scan using idx_follows_accepted_followee on follows f  (cost=0.43..272076.64 rows=4999214 width=16) (actual time=0.012..4544.748 rows=5008203 loops=1)
+                                Buffers: shared hit=1830160 read=3145694 written=16524
+        ->  Index Scan using users_pkey on users u  (cost=0.42..27295.16 rows=647096 width=18) (actual time=0.011..53.875 rows=600000 loops=1)
+              Buffers: shared hit=60942 read=1
+Planning:
+  Buffers: shared hit=215 read=33 dirtied=1
+Planning Time: 0.636 ms
+Execution Time: 5537.585 ms

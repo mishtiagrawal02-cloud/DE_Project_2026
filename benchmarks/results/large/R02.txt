@@ -1,0 +1,33 @@
+=== R02 run 1 ===
+Limit  (cost=0.43..24.51 rows=5 width=30) (actual time=0.389..2.083 rows=12 loops=1)
+  Buffers: shared hit=6 read=12
+  ->  Index Scan using idx_posts_user_created on posts  (cost=0.43..24.51 rows=5 width=30) (actual time=0.387..2.079 rows=12 loops=1)
+        Index Cond: (user_id = 217)
+        Filter: (NOT is_archived)
+        Buffers: shared hit=6 read=12
+Planning:
+  Buffers: shared hit=122
+Planning Time: 0.495 ms
+Execution Time: 2.108 ms
+=== R02 run 2 ===
+Limit  (cost=0.43..24.51 rows=5 width=30) (actual time=0.062..0.147 rows=12 loops=1)
+  Buffers: shared hit=18
+  ->  Index Scan using idx_posts_user_created on posts  (cost=0.43..24.51 rows=5 width=30) (actual time=0.060..0.144 rows=12 loops=1)
+        Index Cond: (user_id = 217)
+        Filter: (NOT is_archived)
+        Buffers: shared hit=18
+Planning:
+  Buffers: shared hit=122
+Planning Time: 0.828 ms
+Execution Time: 0.185 ms
+=== R02 run 3 ===
+Limit  (cost=0.43..24.51 rows=5 width=30) (actual time=0.054..0.128 rows=12 loops=1)
+  Buffers: shared hit=18
+  ->  Index Scan using idx_posts_user_created on posts  (cost=0.43..24.51 rows=5 width=30) (actual time=0.052..0.125 rows=12 loops=1)
+        Index Cond: (user_id = 217)
+        Filter: (NOT is_archived)
+        Buffers: shared hit=18
+Planning:
+  Buffers: shared hit=122
+Planning Time: 0.729 ms
+Execution Time: 0.159 ms

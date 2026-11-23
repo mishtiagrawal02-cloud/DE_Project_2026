@@ -1,0 +1,107 @@
+=== W04 run 1 ===
+Update on users u  (cost=9466.75..10420.15 rows=0 width=0) (actual time=150.872..150.873 rows=0 loops=1)
+  Buffers: shared hit=20108 dirtied=633 written=21
+  ->  Hash Join  (cost=9466.75..10420.15 rows=29854 width=50) (actual time=101.391..111.005 rows=1200 loops=1)
+        Hash Cond: (u.user_id = s.user_id)
+        Join Filter: (u.followers_count <> COALESCE(s.n, '0'::bigint))
+        Rows Removed by Join Filter: 28800
+        Buffers: shared hit=2768
+        ->  Seq Scan on users u  (cost=0.00..800.00 rows=30000 width=18) (actual time=0.010..2.353 rows=30000 loops=1)
+              Buffers: shared hit=500
+        ->  Hash  (cost=9091.75..9091.75 rows=30000 width=56) (actual time=101.338..101.339 rows=30000 loops=1)
+              Buckets: 32768  Batches: 1  Memory Usage: 2835kB
+              Buffers: shared hit=2268
+              ->  Subquery Scan on s  (cost=8491.75..9091.75 rows=30000 width=56) (actual time=96.303..99.635 rows=30000 loops=1)
+                    Buffers: shared hit=2268
+                    ->  HashAggregate  (cost=8491.75..8791.75 rows=30000 width=16) (actual time=96.278..97.905 rows=30000 loops=1)
+                          Group Key: uu.user_id
+                          Batches: 1  Memory Usage: 3601kB
+                          Buffers: shared hit=2268
+                          ->  Hash Right Join  (cost=1161.29..7236.65 rows=251020 width=16) (actual time=12.072..62.923 rows=251292 loops=1)
+                                Hash Cond: (f.followee_id = uu.user_id)
+                                Buffers: shared hit=2268
+                                ->  Seq Scan on follows f  (cost=0.00..5416.35 rows=251020 width=16) (actual time=0.038..15.002 rows=250729 loops=1)
+                                      Filter: ((status)::text = 'ACCEPTED'::text)
+                                      Rows Removed by Filter: 7859
+                                      Buffers: shared hit=2184
+                                ->  Hash  (cost=786.29..786.29 rows=30000 width=8) (actual time=11.900..11.901 rows=30000 loops=1)
+                                      Buckets: 32768  Batches: 1  Memory Usage: 1428kB
+                                      Buffers: shared hit=84
+                                      ->  Index Only Scan using users_pkey on users uu  (cost=0.29..786.29 rows=30000 width=8) (actual time=0.030..4.181 rows=30000 loops=1)
+                                            Heap Fetches: 0
+                                            Buffers: shared hit=84
+Planning:
+  Buffers: shared hit=244
+Planning Time: 1.255 ms
+Execution Time: 151.222 ms
+=== W04 run 2 ===
+Update on users u  (cost=9567.36..10560.80 rows=0 width=0) (actual time=99.141..99.143 rows=0 loops=1)
+  Buffers: shared hit=25001 dirtied=20 written=20
+  ->  Hash Join  (cost=9567.36..10560.80 rows=31108 width=50) (actual time=77.107..84.425 rows=1200 loops=1)
+        Hash Cond: (u.user_id = s.user_id)
+        Join Filter: (u.followers_count <> COALESCE(s.n, '0'::bigint))
+        Rows Removed by Join Filter: 28800
+        Buffers: shared hit=5668
+        ->  Seq Scan on users u  (cost=0.00..833.60 rows=31260 width=18) (actual time=0.002..2.162 rows=30000 loops=1)
+              Buffers: shared hit=521
+        ->  Hash  (cost=9176.61..9176.61 rows=31260 width=56) (actual time=77.083..77.085 rows=30000 loops=1)
+              Buckets: 32768  Batches: 1  Memory Usage: 2835kB
+              Buffers: shared hit=5147
+              ->  Subquery Scan on s  (cost=8551.41..9176.61 rows=31260 width=56) (actual time=72.180..75.386 rows=30000 loops=1)
+                    Buffers: shared hit=5147
+                    ->  HashAggregate  (cost=8551.41..8864.01 rows=31260 width=16) (actual time=72.157..73.700 rows=30000 loops=1)
+                          Group Key: uu.user_id
+                          Batches: 1  Memory Usage: 3601kB
+                          Buffers: shared hit=5147
+                          ->  Hash Right Join  (cost=1220.94..7296.31 rows=251020 width=16) (actual time=3.650..45.230 rows=251292 loops=1)
+                                Hash Cond: (f.followee_id = uu.user_id)
+                                Buffers: shared hit=5147
+                                ->  Seq Scan on follows f  (cost=0.00..5416.35 rows=251020 width=16) (actual time=0.007..12.526 rows=250729 loops=1)
+                                      Filter: ((status)::text = 'ACCEPTED'::text)
+                                      Rows Removed by Filter: 7859
+                                      Buffers: shared hit=2184
+                                ->  Hash  (cost=830.19..830.19 rows=31260 width=8) (actual time=3.624..3.624 rows=30000 loops=1)
+                                      Buckets: 32768  Batches: 1  Memory Usage: 1428kB
+                                      Buffers: shared hit=2963
+                                      ->  Index Only Scan using users_pkey on users uu  (cost=0.29..830.19 rows=31260 width=8) (actual time=0.003..2.454 rows=30000 loops=1)
+                                            Heap Fetches: 31194
+                                            Buffers: shared hit=2963
+Planning:
+  Buffers: shared hit=246
+Planning Time: 0.450 ms
+Execution Time: 99.354 ms
+=== W04 run 3 ===
+Update on users u  (cost=9656.77..10688.34 rows=0 width=0) (actual time=104.738..104.740 rows=0 loops=1)
+  Buffers: shared hit=24119 dirtied=20 written=20
+  ->  Hash Join  (cost=9656.77..10688.34 rows=32302 width=50) (actual time=75.077..85.734 rows=1200 loops=1)
+        Hash Cond: (u.user_id = s.user_id)
+        Join Filter: (u.followers_count <> COALESCE(s.n, '0'::bigint))
+        Rows Removed by Join Filter: 28800
+        Buffers: shared hit=3266
+        ->  Seq Scan on users u  (cost=0.00..865.60 rows=32460 width=18) (actual time=0.002..2.572 rows=30000 loops=1)
+              Buffers: shared hit=541
+        ->  Hash  (cost=9251.02..9251.02 rows=32460 width=56) (actual time=75.055..75.056 rows=30000 loops=1)
+              Buckets: 32768  Batches: 1  Memory Usage: 2835kB
+              Buffers: shared hit=2725
+              ->  Subquery Scan on s  (cost=8601.82..9251.02 rows=32460 width=56) (actual time=70.192..73.379 rows=30000 loops=1)
+                    Buffers: shared hit=2725
+                    ->  HashAggregate  (cost=8601.82..8926.42 rows=32460 width=16) (actual time=70.173..71.610 rows=30000 loops=1)
+                          Group Key: uu.user_id
+                          Batches: 1  Memory Usage: 3601kB
+                          Buffers: shared hit=2725
+                          ->  Hash Right Join  (cost=1271.35..7346.72 rows=251020 width=16) (actual time=2.822..42.984 rows=251292 loops=1)
+                                Hash Cond: (f.followee_id = uu.user_id)
+                                Buffers: shared hit=2725
+                                ->  Seq Scan on follows f  (cost=0.00..5416.35 rows=251020 width=16) (actual time=0.006..12.286 rows=250729 loops=1)
+                                      Filter: ((status)::text = 'ACCEPTED'::text)
+                                      Rows Removed by Filter: 7859
+                                      Buffers: shared hit=2184
+                                ->  Hash  (cost=865.60..865.60 rows=32460 width=8) (actual time=2.797..2.797 rows=30000 loops=1)
+                                      Buckets: 32768  Batches: 1  Memory Usage: 1428kB
+                                      Buffers: shared hit=541
+                                      ->  Seq Scan on users uu  (cost=0.00..865.60 rows=32460 width=8) (actual time=0.001..1.694 rows=30000 loops=1)
+                                            Buffers: shared hit=541
+Planning:
+  Buffers: shared hit=246
+Planning Time: 0.431 ms
+Execution Time: 104.930 ms

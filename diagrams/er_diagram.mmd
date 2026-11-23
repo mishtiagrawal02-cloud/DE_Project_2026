@@ -1,0 +1,91 @@
+erDiagram
+    USERS {
+        BIGINT user_id PK
+        VARCHAR username UK
+        VARCHAR full_name
+        VARCHAR email UK
+        TEXT bio
+        VARCHAR account_type
+        BOOLEAN is_private
+        BOOLEAN is_verified
+        INTEGER followers_count
+        INTEGER following_count
+        TIMESTAMPTZ created_at
+    }
+
+    FOLLOWS {
+        BIGINT follower_id PK, FK
+        BIGINT followee_id PK, FK
+        VARCHAR status
+        TIMESTAMPTZ created_at
+    }
+
+    HASHTAGS {
+        BIGINT hashtag_id PK
+        VARCHAR tag UK
+    }
+
+    POSTS {
+        BIGINT post_id PK
+        BIGINT user_id FK
+        VARCHAR post_type
+        TEXT caption
+        VARCHAR location_name
+        INTEGER like_count
+        INTEGER comment_count
+        BOOLEAN is_archived
+        TIMESTAMPTZ created_at
+    }
+
+    POST_HASHTAGS {
+        BIGINT post_id PK, FK
+        BIGINT hashtag_id PK, FK
+    }
+
+    POST_MEDIA {
+        BIGINT post_id PK, FK
+        INTEGER position PK
+        VARCHAR media_type
+        TEXT media_url
+        INTEGER width
+        INTEGER height
+        NUMERIC duration_sec
+    }
+
+    LIKES {
+        BIGINT user_id PK, FK
+        BIGINT post_id PK, FK
+        TIMESTAMPTZ created_at
+    }
+
+    COMMENTS {
+        BIGINT comment_id PK
+        BIGINT post_id FK
+        BIGINT user_id FK
+        BIGINT parent_comment_id FK
+        TEXT body
+        BOOLEAN is_hidden
+        TIMESTAMPTZ created_at
+    }
+
+    STORIES {
+        BIGINT story_id PK
+        BIGINT user_id FK
+        VARCHAR media_type
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ expires_at
+        INTEGER view_count
+    }
+
+    USERS ||--o{ POSTS : creates
+    USERS ||--o{ FOLLOWS : follower
+    USERS ||--o{ FOLLOWS : followee
+    USERS ||--o{ LIKES : gives
+    POSTS ||--o{ LIKES : receives
+    POSTS ||--o{ COMMENTS : contains
+    USERS ||--o{ COMMENTS : writes
+    COMMENTS o|--o{ COMMENTS : replies_to
+    USERS ||--o{ STORIES : publishes
+    POSTS ||--o{ POST_MEDIA : contains
+    POSTS ||--o{ POST_HASHTAGS : tagged_with
+    HASHTAGS ||--o{ POST_HASHTAGS : used_in

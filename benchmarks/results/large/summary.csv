@@ -1,0 +1,31 @@
+query_id,type,avg_ms,median_ms,min_ms,max_ms,scan_nodes
+R01,READ,83.183,9.680,7.717,232.152,Index Scan using follows_pkey on follows | Bitmap Heap Scan on posts | Bitmap Index Scan on idx_posts_user_created
+R02,READ,0.817,0.185,0.159,2.108,Index Scan using idx_posts_user_created on posts
+R03,READ,0.340,0.131,0.126,0.763,Index Scan using users_username_key on users
+R04,READ,0.195,0.214,0.144,0.227,Index Scan using idx_comments_post on comments | Index Scan using idx_comments_parent on comments
+R05,READ,115.529,32.462,30.418,283.707,Seq Scan on posts | Index Only Scan using post_hashtags_pkey on post_hashtags | Seq Scan on hashtags
+R06,READ,87.415,85.660,80.778,95.807,Seq Scan on users
+R07,READ,0.232,0.117,0.105,0.475,Index Scan using idx_likes_post on likes | Index Scan using users_pkey on users | Index Scan using follows_pkey on follows
+R08,READ,0.653,0.177,0.112,1.670,Index Scan using follows_pkey on follows | Index Only Scan using follows_pkey on follows
+R09,READ,69.789,63.305,61.531,84.532,Seq Scan on follows | Index Scan using users_pkey on users
+R10,READ,22.727,20.498,19.653,28.030,Seq Scan on stories | Index Scan using follows_pkey on follows
+R11,READ,78.730,22.351,22.108,191.732,Seq Scan on users | Index Scan using idx_posts_user_created on posts
+R12,READ,34.343,35.428,32.142,35.459,Seq Scan on posts | Index Only Scan using post_hashtags_pkey on post_hashtags | Seq Scan on hashtags
+R13,READ,0.033,0.033,0.032,0.033,Index Scan using idx_comments_post on comments | Index Only Scan using idx_comments_parent on comments
+R14,READ,3.193,0.984,0.709,7.886,Bitmap Heap Scan on follows | Bitmap Index Scan on idx_follows_accepted_followee | Index Only Scan using follows_pkey on follows
+R15,READ,254.223,252.933,249.007,260.729,Seq Scan on follows | Seq Scan on users
+R16,READ,47.113,46.972,46.335,48.033,Seq Scan on posts
+R17,READ,167.565,106.834,104.652,291.210,Seq Scan on posts | Index Scan using users_pkey on users | Index Scan using post_media_pkey on post_media
+R18,READ,41.515,41.489,41.010,42.045,Seq Scan on posts
+R19,READ,109.618,86.645,79.945,162.264,Seq Scan on users | Index Only Scan using idx_posts_user_created on posts | Bitmap Heap Scan on posts | Bitmap Index Scan on idx_posts_user_created | Index Only Scan using idx_likes_post on likes
+R20,READ,62.404,60.997,60.581,65.635,Seq Scan on posts | Index Only Scan using idx_comments_post on comments
+R21,READ,6.497,1.630,1.606,16.254,Bitmap Heap Scan on posts | Bitmap Index Scan on idx_posts_user_created | Index Scan using idx_likes_post on likes | Bitmap Heap Scan on follows | Bitmap Index Scan on idx_follows_accepted_followee
+R22,READ,49.031,47.507,46.840,52.745,Seq Scan on comments
+R23,READ,0.116,0.037,0.029,0.282,Index Only Scan using likes_pkey on likes
+R24,READ,24.343,23.950,22.428,26.652,Seq Scan on stories
+W01,WRITE,0.568,0.398,0.394,0.911,(no scan)
+W02,WRITE,0.851,0.599,0.536,1.417,(no scan)
+W03,WRITE,0.706,0.554,0.344,1.221,Index Scan using posts_pkey on posts
+W04,WRITE,5592.424,5581.586,5537.585,5658.102,Index Only Scan using users_pkey on users | Index Scan using idx_follows_accepted_followee on follows | Index Scan using users_pkey on users
+W05,WRITE,1425.900,1400.698,798.234,2078.769,Seq Scan on stories
+W06,WRITE,100.174,74.088,65.878,160.555,Index Scan using follows_pkey on follows

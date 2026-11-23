@@ -1,0 +1,87 @@
+=== R21 run 1 ===
+Sort  (cost=160.35..160.37 rows=11 width=8) (actual time=2.918..2.920 rows=81 loops=1)
+  Sort Key: f.follower_id
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=3691
+  ->  Nested Loop Anti Join  (cost=5.22..160.16 rows=11 width=8) (actual time=0.136..2.892 rows=81 loops=1)
+        Buffers: shared hit=3688
+        ->  Bitmap Heap Scan on follows f  (cost=4.51..46.33 rows=11 width=8) (actual time=0.024..0.167 rows=81 loops=1)
+              Recheck Cond: ((followee_id = 217) AND ((status)::text = 'ACCEPTED'::text))
+              Heap Blocks: exact=78
+              Buffers: shared hit=84
+              ->  Bitmap Index Scan on idx_follows_accepted_followee  (cost=0.00..4.50 rows=11 width=0) (actual time=0.017..0.017 rows=81 loops=1)
+                    Index Cond: (followee_id = 217)
+                    Buffers: shared hit=6
+        ->  Nested Loop  (cost=0.71..10.34 rows=1 width=8) (actual time=0.034..0.034 rows=0 loops=81)
+              Buffers: shared hit=3604
+              ->  Index Only Scan using likes_pkey on likes l  (cost=0.42..5.53 rows=15 width=16) (actual time=0.007..0.007 rows=14 loops=81)
+                    Index Cond: (user_id = f.follower_id)
+                    Heap Fetches: 0
+                    Buffers: shared hit=244
+              ->  Index Scan using posts_pkey on posts p  (cost=0.29..0.32 rows=1 width=8) (actual time=0.002..0.002 rows=0 loops=1120)
+                    Index Cond: (post_id = l.post_id)
+                    Filter: (user_id = 217)
+                    Rows Removed by Filter: 1
+                    Buffers: shared hit=3360
+Planning:
+  Buffers: shared hit=240
+Planning Time: 1.465 ms
+Execution Time: 3.047 ms
+=== R21 run 2 ===
+Sort  (cost=160.35..160.37 rows=11 width=8) (actual time=2.846..2.848 rows=81 loops=1)
+  Sort Key: f.follower_id
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=3691
+  ->  Nested Loop Anti Join  (cost=5.22..160.16 rows=11 width=8) (actual time=0.083..2.822 rows=81 loops=1)
+        Buffers: shared hit=3688
+        ->  Bitmap Heap Scan on follows f  (cost=4.51..46.33 rows=11 width=8) (actual time=0.017..0.153 rows=81 loops=1)
+              Recheck Cond: ((followee_id = 217) AND ((status)::text = 'ACCEPTED'::text))
+              Heap Blocks: exact=78
+              Buffers: shared hit=84
+              ->  Bitmap Index Scan on idx_follows_accepted_followee  (cost=0.00..4.50 rows=11 width=0) (actual time=0.011..0.011 rows=81 loops=1)
+                    Index Cond: (followee_id = 217)
+                    Buffers: shared hit=6
+        ->  Nested Loop  (cost=0.71..10.34 rows=1 width=8) (actual time=0.033..0.033 rows=0 loops=81)
+              Buffers: shared hit=3604
+              ->  Index Only Scan using likes_pkey on likes l  (cost=0.42..5.53 rows=15 width=16) (actual time=0.003..0.004 rows=14 loops=81)
+                    Index Cond: (user_id = f.follower_id)
+                    Heap Fetches: 0
+                    Buffers: shared hit=244
+              ->  Index Scan using posts_pkey on posts p  (cost=0.29..0.32 rows=1 width=8) (actual time=0.002..0.002 rows=0 loops=1120)
+                    Index Cond: (post_id = l.post_id)
+                    Filter: (user_id = 217)
+                    Rows Removed by Filter: 1
+                    Buffers: shared hit=3360
+Planning:
+  Buffers: shared hit=240
+Planning Time: 0.651 ms
+Execution Time: 2.883 ms
+=== R21 run 3 ===
+Sort  (cost=160.35..160.37 rows=11 width=8) (actual time=2.122..2.126 rows=81 loops=1)
+  Sort Key: f.follower_id
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=3691
+  ->  Nested Loop Anti Join  (cost=5.22..160.16 rows=11 width=8) (actual time=0.096..2.107 rows=81 loops=1)
+        Buffers: shared hit=3688
+        ->  Bitmap Heap Scan on follows f  (cost=4.51..46.33 rows=11 width=8) (actual time=0.026..0.133 rows=81 loops=1)
+              Recheck Cond: ((followee_id = 217) AND ((status)::text = 'ACCEPTED'::text))
+              Heap Blocks: exact=78
+              Buffers: shared hit=84
+              ->  Bitmap Index Scan on idx_follows_accepted_followee  (cost=0.00..4.50 rows=11 width=0) (actual time=0.017..0.017 rows=81 loops=1)
+                    Index Cond: (followee_id = 217)
+                    Buffers: shared hit=6
+        ->  Nested Loop  (cost=0.71..10.34 rows=1 width=8) (actual time=0.024..0.024 rows=0 loops=81)
+              Buffers: shared hit=3604
+              ->  Index Only Scan using likes_pkey on likes l  (cost=0.42..5.53 rows=15 width=16) (actual time=0.003..0.003 rows=14 loops=81)
+                    Index Cond: (user_id = f.follower_id)
+                    Heap Fetches: 0
+                    Buffers: shared hit=244
+              ->  Index Scan using posts_pkey on posts p  (cost=0.29..0.32 rows=1 width=8) (actual time=0.001..0.001 rows=0 loops=1120)
+                    Index Cond: (post_id = l.post_id)
+                    Filter: (user_id = 217)
+                    Rows Removed by Filter: 1
+                    Buffers: shared hit=3360
+Planning:
+  Buffers: shared hit=240
+Planning Time: 0.523 ms
+Execution Time: 2.163 ms

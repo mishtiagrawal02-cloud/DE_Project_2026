@@ -1,0 +1,108 @@
+=== R11 run 1 ===
+Limit  (cost=30325.59..30325.64 rows=20 width=61) (actual time=190.954..191.703 rows=20 loops=1)
+  Buffers: shared hit=29757 read=10065 written=3823
+  ->  Sort  (cost=30325.59..30331.60 rows=2405 width=61) (actual time=190.954..191.701 rows=20 loops=1)
+        Sort Key: (round(((sum((p.like_count + p.comment_count)))::numeric / (NULLIF(u.followers_count, 0))::numeric), 3)) DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=29757 read=10065 written=3823
+        ->  Finalize GroupAggregate  (cost=29946.11..30261.60 rows=2405 width=61) (actual time=189.247..191.339 rows=3393 loops=1)
+              Group Key: u.user_id
+              Buffers: shared hit=29754 read=10065 written=3823
+              ->  Gather Merge  (cost=29946.11..30197.46 rows=2004 width=37) (actual time=189.223..190.590 rows=3393 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=29754 read=10065 written=3823
+                    ->  Partial GroupAggregate  (cost=28946.09..28966.13 rows=1002 width=37) (actual time=187.707..188.140 rows=1131 loops=3)
+                          Group Key: u.user_id
+                          Buffers: shared hit=29754 read=10065 written=3823
+                          ->  Sort  (cost=28946.09..28948.59 rows=1002 width=37) (actual time=187.690..187.798 rows=5895 loops=3)
+                                Sort Key: u.user_id
+                                Sort Method: quicksort  Memory: 918kB
+                                Buffers: shared hit=29754 read=10065 written=3823
+                                Worker 0:  Sort Method: quicksort  Memory: 462kB
+                                Worker 1:  Sort Method: quicksort  Memory: 490kB
+                                ->  Nested Loop  (cost=0.43..28896.14 rows=1002 width=37) (actual time=0.113..187.217 rows=5895 loops=3)
+                                      Buffers: shared hit=29738 read=10065 written=3823
+                                      ->  Parallel Seq Scan on users u  (cost=0.00..13942.00 rows=1505 width=29) (actual time=0.004..27.868 rows=1324 loops=3)
+                                            Filter: ((followers_count >= 20) AND ((account_type)::text = 'CREATOR'::text))
+                                            Rows Removed by Filter: 198676
+                                            Buffers: shared hit=5777 read=4415 written=76
+                                      ->  Index Scan using idx_posts_user_created on posts p  (cost=0.43..9.92 rows=2 width=16) (actual time=0.047..0.120 rows=4 loops=3973)
+                                            Index Cond: ((user_id = u.user_id) AND (created_at >= '2026-01-01 00:00:00+05:30'::timestamp with time zone))
+                                            Buffers: shared hit=23961 read=5650 written=3747
+Planning:
+  Buffers: shared hit=231 read=2
+Planning Time: 0.825 ms
+Execution Time: 191.732 ms
+=== R11 run 2 ===
+Limit  (cost=30325.59..30325.64 rows=20 width=61) (actual time=21.731..22.322 rows=20 loops=1)
+  Buffers: shared hit=35503 read=4319
+  ->  Sort  (cost=30325.59..30331.60 rows=2405 width=61) (actual time=21.730..22.321 rows=20 loops=1)
+        Sort Key: (round(((sum((p.like_count + p.comment_count)))::numeric / (NULLIF(u.followers_count, 0))::numeric), 3)) DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=35503 read=4319
+        ->  Finalize GroupAggregate  (cost=29946.11..30261.60 rows=2405 width=61) (actual time=20.092..22.020 rows=3393 loops=1)
+              Group Key: u.user_id
+              Buffers: shared hit=35500 read=4319
+              ->  Gather Merge  (cost=29946.11..30197.46 rows=2004 width=37) (actual time=20.070..21.320 rows=3393 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=35500 read=4319
+                    ->  Partial GroupAggregate  (cost=28946.09..28966.13 rows=1002 width=37) (actual time=18.578..19.005 rows=1131 loops=3)
+                          Group Key: u.user_id
+                          Buffers: shared hit=35500 read=4319
+                          ->  Sort  (cost=28946.09..28948.59 rows=1002 width=37) (actual time=18.560..18.667 rows=5895 loops=3)
+                                Sort Key: u.user_id
+                                Sort Method: quicksort  Memory: 954kB
+                                Buffers: shared hit=35500 read=4319
+                                Worker 0:  Sort Method: quicksort  Memory: 450kB
+                                Worker 1:  Sort Method: quicksort  Memory: 466kB
+                                ->  Nested Loop  (cost=0.43..28896.14 rows=1002 width=37) (actual time=0.013..18.204 rows=5895 loops=3)
+                                      Buffers: shared hit=35484 read=4319
+                                      ->  Parallel Seq Scan on users u  (cost=0.00..13942.00 rows=1505 width=29) (actual time=0.004..13.004 rows=1324 loops=3)
+                                            Filter: ((followers_count >= 20) AND ((account_type)::text = 'CREATOR'::text))
+                                            Rows Removed by Filter: 198676
+                                            Buffers: shared hit=5873 read=4319
+                                      ->  Index Scan using idx_posts_user_created on posts p  (cost=0.43..9.92 rows=2 width=16) (actual time=0.001..0.004 rows=4 loops=3973)
+                                            Index Cond: ((user_id = u.user_id) AND (created_at >= '2026-01-01 00:00:00+05:30'::timestamp with time zone))
+                                            Buffers: shared hit=29611
+Planning:
+  Buffers: shared hit=233
+Planning Time: 0.462 ms
+Execution Time: 22.351 ms
+=== R11 run 3 ===
+Limit  (cost=30325.59..30325.64 rows=20 width=61) (actual time=21.589..22.081 rows=20 loops=1)
+  Buffers: shared hit=35599 read=4223
+  ->  Sort  (cost=30325.59..30331.60 rows=2405 width=61) (actual time=21.588..22.080 rows=20 loops=1)
+        Sort Key: (round(((sum((p.like_count + p.comment_count)))::numeric / (NULLIF(u.followers_count, 0))::numeric), 3)) DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=35599 read=4223
+        ->  Finalize GroupAggregate  (cost=29946.11..30261.60 rows=2405 width=61) (actual time=19.846..21.749 rows=3393 loops=1)
+              Group Key: u.user_id
+              Buffers: shared hit=35596 read=4223
+              ->  Gather Merge  (cost=29946.11..30197.46 rows=2004 width=37) (actual time=19.826..20.992 rows=3393 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=35596 read=4223
+                    ->  Partial GroupAggregate  (cost=28946.09..28966.13 rows=1002 width=37) (actual time=18.407..18.826 rows=1131 loops=3)
+                          Group Key: u.user_id
+                          Buffers: shared hit=35596 read=4223
+                          ->  Sort  (cost=28946.09..28948.59 rows=1002 width=37) (actual time=18.389..18.495 rows=5895 loops=3)
+                                Sort Key: u.user_id
+                                Sort Method: quicksort  Memory: 953kB
+                                Buffers: shared hit=35596 read=4223
+                                Worker 0:  Sort Method: quicksort  Memory: 342kB
+                                Worker 1:  Sort Method: quicksort  Memory: 478kB
+                                ->  Nested Loop  (cost=0.43..28896.14 rows=1002 width=37) (actual time=0.013..18.056 rows=5895 loops=3)
+                                      Buffers: shared hit=35580 read=4223
+                                      ->  Parallel Seq Scan on users u  (cost=0.00..13942.00 rows=1505 width=29) (actual time=0.004..12.959 rows=1324 loops=3)
+                                            Filter: ((followers_count >= 20) AND ((account_type)::text = 'CREATOR'::text))
+                                            Rows Removed by Filter: 198676
+                                            Buffers: shared hit=5969 read=4223
+                                      ->  Index Scan using idx_posts_user_created on posts p  (cost=0.43..9.92 rows=2 width=16) (actual time=0.001..0.003 rows=4 loops=3973)
+                                            Index Cond: ((user_id = u.user_id) AND (created_at >= '2026-01-01 00:00:00+05:30'::timestamp with time zone))
+                                            Buffers: shared hit=29611
+Planning:
+  Buffers: shared hit=233
+Planning Time: 0.438 ms
+Execution Time: 22.108 ms

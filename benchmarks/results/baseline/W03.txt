@@ -1,0 +1,30 @@
+=== W03 run 1 ===
+Update on posts  (cost=0.29..8.31 rows=0 width=0) (actual time=0.357..0.358 rows=0 loops=1)
+  Buffers: shared hit=43 dirtied=1
+  ->  Index Scan using posts_pkey on posts  (cost=0.29..8.31 rows=1 width=10) (actual time=0.049..0.051 rows=1 loops=1)
+        Index Cond: (post_id = 59689)
+        Buffers: shared hit=6
+Planning:
+  Buffers: shared hit=67
+Planning Time: 0.416 ms
+Execution Time: 0.921 ms
+=== W03 run 2 ===
+Update on posts  (cost=0.29..8.31 rows=0 width=0) (actual time=0.469..0.470 rows=0 loops=1)
+  Buffers: shared hit=45 dirtied=1
+  ->  Index Scan using posts_pkey on posts  (cost=0.29..8.31 rows=1 width=10) (actual time=0.063..0.069 rows=1 loops=1)
+        Index Cond: (post_id = 59689)
+        Buffers: shared hit=8
+Planning:
+  Buffers: shared hit=67
+Planning Time: 0.613 ms
+Execution Time: 0.643 ms
+=== W03 run 3 ===
+Update on posts  (cost=0.29..8.31 rows=0 width=0) (actual time=0.278..0.278 rows=0 loops=1)
+  Buffers: shared hit=45 dirtied=1
+  ->  Index Scan using posts_pkey on posts  (cost=0.29..8.31 rows=1 width=10) (actual time=0.029..0.032 rows=1 loops=1)
+        Index Cond: (post_id = 59689)
+        Buffers: shared hit=8
+Planning:
+  Buffers: shared hit=67
+Planning Time: 0.325 ms
+Execution Time: 0.413 ms

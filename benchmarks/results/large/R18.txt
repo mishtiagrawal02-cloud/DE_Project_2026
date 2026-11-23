@@ -1,0 +1,75 @@
+=== R18 run 1 ===
+Finalize GroupAggregate  (cost=27755.37..28501.24 rows=6000 width=18) (actual time=40.218..41.448 rows=120 loops=1)
+  Group Key: ((created_at)::date), post_type
+  Buffers: shared hit=186 read=16512
+  ->  Gather Merge  (cost=27755.37..28388.74 rows=5000 width=18) (actual time=40.181..41.416 rows=360 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=186 read=16512
+        ->  Partial GroupAggregate  (cost=26755.35..26811.60 rows=2500 width=18) (actual time=37.608..38.676 rows=120 loops=3)
+              Group Key: ((created_at)::date), post_type
+              Buffers: shared hit=186 read=16512
+              ->  Sort  (cost=26755.35..26761.60 rows=2500 width=10) (actual time=37.595..37.977 rows=21978 loops=3)
+                    Sort Key: ((created_at)::date), post_type
+                    Sort Method: quicksort  Memory: 1624kB
+                    Buffers: shared hit=186 read=16512
+                    Worker 0:  Sort Method: quicksort  Memory: 1631kB
+                    Worker 1:  Sort Method: quicksort  Memory: 1626kB
+                    ->  Parallel Seq Scan on posts  (cost=0.00..26614.25 rows=2500 width=10) (actual time=31.836..35.323 rows=21978 loops=3)
+                          Filter: (((created_at)::date >= '2026-06-01'::date) AND ((created_at)::date <= '2026-06-30'::date))
+                          Rows Removed by Filter: 378022
+                          Buffers: shared hit=96 read=16512
+Planning:
+  Buffers: shared hit=87 read=28
+Planning Time: 0.364 ms
+Execution Time: 41.489 ms
+=== R18 run 2 ===
+Finalize GroupAggregate  (cost=27755.37..28501.24 rows=6000 width=18) (actual time=40.877..42.010 rows=120 loops=1)
+  Group Key: ((created_at)::date), post_type
+  Buffers: shared hit=282 read=16416
+  ->  Gather Merge  (cost=27755.37..28388.74 rows=5000 width=18) (actual time=40.841..41.982 rows=360 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=282 read=16416
+        ->  Partial GroupAggregate  (cost=26755.35..26811.60 rows=2500 width=18) (actual time=38.548..39.596 rows=120 loops=3)
+              Group Key: ((created_at)::date), post_type
+              Buffers: shared hit=282 read=16416
+              ->  Sort  (cost=26755.35..26761.60 rows=2500 width=10) (actual time=38.536..38.912 rows=21978 loops=3)
+                    Sort Key: ((created_at)::date), post_type
+                    Sort Method: quicksort  Memory: 1637kB
+                    Buffers: shared hit=282 read=16416
+                    Worker 0:  Sort Method: quicksort  Memory: 1613kB
+                    Worker 1:  Sort Method: quicksort  Memory: 1631kB
+                    ->  Parallel Seq Scan on posts  (cost=0.00..26614.25 rows=2500 width=10) (actual time=32.581..36.192 rows=21978 loops=3)
+                          Filter: (((created_at)::date >= '2026-06-01'::date) AND ((created_at)::date <= '2026-06-30'::date))
+                          Rows Removed by Filter: 378022
+                          Buffers: shared hit=192 read=16416
+Planning:
+  Buffers: shared hit=115
+Planning Time: 0.185 ms
+Execution Time: 42.045 ms
+=== R18 run 3 ===
+Finalize GroupAggregate  (cost=27755.37..28501.24 rows=6000 width=18) (actual time=39.709..40.977 rows=120 loops=1)
+  Group Key: ((created_at)::date), post_type
+  Buffers: shared hit=378 read=16320
+  ->  Gather Merge  (cost=27755.37..28388.74 rows=5000 width=18) (actual time=39.673..40.948 rows=360 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=378 read=16320
+        ->  Partial GroupAggregate  (cost=26755.35..26811.60 rows=2500 width=18) (actual time=37.369..38.526 rows=120 loops=3)
+              Group Key: ((created_at)::date), post_type
+              Buffers: shared hit=378 read=16320
+              ->  Sort  (cost=26755.35..26761.60 rows=2500 width=10) (actual time=37.355..37.722 rows=21978 loops=3)
+                    Sort Key: ((created_at)::date), post_type
+                    Sort Method: quicksort  Memory: 1612kB
+                    Buffers: shared hit=378 read=16320
+                    Worker 0:  Sort Method: quicksort  Memory: 1640kB
+                    Worker 1:  Sort Method: quicksort  Memory: 1629kB
+                    ->  Parallel Seq Scan on posts  (cost=0.00..26614.25 rows=2500 width=10) (actual time=31.481..34.980 rows=21978 loops=3)
+                          Filter: (((created_at)::date >= '2026-06-01'::date) AND ((created_at)::date <= '2026-06-30'::date))
+                          Rows Removed by Filter: 378022
+                          Buffers: shared hit=288 read=16320
+Planning:
+  Buffers: shared hit=115
+Planning Time: 0.181 ms
+Execution Time: 41.010 ms

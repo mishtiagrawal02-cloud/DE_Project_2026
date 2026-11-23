@@ -1,0 +1,75 @@
+=== R01 run 1 ===
+Limit  (cost=1646.04..1646.11 rows=30 width=68) (actual time=15.538..15.544 rows=30 loops=1)
+  Buffers: shared hit=874
+  ->  Sort  (cost=1646.04..1646.43 rows=156 width=68) (actual time=15.524..15.527 rows=30 loops=1)
+        Sort Key: p.created_at DESC
+        Sort Method: top-N heapsort  Memory: 32kB
+        Buffers: shared hit=874
+        ->  Hash Join  (cost=22.71..1641.43 rows=156 width=68) (actual time=0.166..15.365 rows=235 loops=1)
+              Hash Cond: (p.user_id = f.followee_id)
+              Buffers: shared hit=871
+              ->  Seq Scan on posts p  (cost=0.00..1464.00 rows=58860 width=68) (actual time=0.025..10.216 rows=58805 loops=1)
+                    Filter: (NOT is_archived)
+                    Rows Removed by Filter: 1195
+                    Buffers: shared hit=864
+              ->  Hash  (cost=22.60..22.60 rows=9 width=8) (actual time=0.117..0.117 rows=14 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=7
+                    ->  Index Scan using follows_pkey on follows f  (cost=0.42..22.60 rows=9 width=8) (actual time=0.095..0.101 rows=14 loops=1)
+                          Index Cond: (follower_id = 1042)
+                          Filter: ((status)::text = 'ACCEPTED'::text)
+                          Buffers: shared hit=7
+Planning:
+  Buffers: shared hit=253
+Planning Time: 1.748 ms
+Execution Time: 15.819 ms
+=== R01 run 2 ===
+Limit  (cost=1646.04..1646.11 rows=30 width=68) (actual time=14.228..14.230 rows=30 loops=1)
+  Buffers: shared hit=874
+  ->  Sort  (cost=1646.04..1646.43 rows=156 width=68) (actual time=14.227..14.228 rows=30 loops=1)
+        Sort Key: p.created_at DESC
+        Sort Method: top-N heapsort  Memory: 32kB
+        Buffers: shared hit=874
+        ->  Hash Join  (cost=22.71..1641.43 rows=156 width=68) (actual time=0.060..14.118 rows=235 loops=1)
+              Hash Cond: (p.user_id = f.followee_id)
+              Buffers: shared hit=871
+              ->  Seq Scan on posts p  (cost=0.00..1464.00 rows=58860 width=68) (actual time=0.010..10.632 rows=58805 loops=1)
+                    Filter: (NOT is_archived)
+                    Rows Removed by Filter: 1195
+                    Buffers: shared hit=864
+              ->  Hash  (cost=22.60..22.60 rows=9 width=8) (actual time=0.039..0.039 rows=14 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=7
+                    ->  Index Scan using follows_pkey on follows f  (cost=0.42..22.60 rows=9 width=8) (actual time=0.030..0.033 rows=14 loops=1)
+                          Index Cond: (follower_id = 1042)
+                          Filter: ((status)::text = 'ACCEPTED'::text)
+                          Buffers: shared hit=7
+Planning:
+  Buffers: shared hit=253
+Planning Time: 1.132 ms
+Execution Time: 14.277 ms
+=== R01 run 3 ===
+Limit  (cost=1646.04..1646.11 rows=30 width=68) (actual time=9.573..9.575 rows=30 loops=1)
+  Buffers: shared hit=874
+  ->  Sort  (cost=1646.04..1646.43 rows=156 width=68) (actual time=9.572..9.573 rows=30 loops=1)
+        Sort Key: p.created_at DESC
+        Sort Method: top-N heapsort  Memory: 32kB
+        Buffers: shared hit=874
+        ->  Hash Join  (cost=22.71..1641.43 rows=156 width=68) (actual time=0.072..9.475 rows=235 loops=1)
+              Hash Cond: (p.user_id = f.followee_id)
+              Buffers: shared hit=871
+              ->  Seq Scan on posts p  (cost=0.00..1464.00 rows=58860 width=68) (actual time=0.006..6.695 rows=58805 loops=1)
+                    Filter: (NOT is_archived)
+                    Rows Removed by Filter: 1195
+                    Buffers: shared hit=864
+              ->  Hash  (cost=22.60..22.60 rows=9 width=8) (actual time=0.054..0.054 rows=14 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=7
+                    ->  Index Scan using follows_pkey on follows f  (cost=0.42..22.60 rows=9 width=8) (actual time=0.044..0.047 rows=14 loops=1)
+                          Index Cond: (follower_id = 1042)
+                          Filter: ((status)::text = 'ACCEPTED'::text)
+                          Buffers: shared hit=7
+Planning:
+  Buffers: shared hit=253
+Planning Time: 0.783 ms
+Execution Time: 9.618 ms

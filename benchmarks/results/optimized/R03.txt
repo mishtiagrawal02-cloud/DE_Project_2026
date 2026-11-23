@@ -1,0 +1,24 @@
+=== R03 run 1 ===
+Index Scan using users_username_key on users  (cost=0.29..8.30 rows=1 width=47) (actual time=0.052..0.052 rows=1 loops=1)
+  Index Cond: ((username)::text = 'karan_singh217'::text)
+  Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=115
+Planning Time: 0.709 ms
+Execution Time: 0.089 ms
+=== R03 run 2 ===
+Index Scan using users_username_key on users  (cost=0.29..8.30 rows=1 width=47) (actual time=0.032..0.032 rows=1 loops=1)
+  Index Cond: ((username)::text = 'karan_singh217'::text)
+  Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=115
+Planning Time: 1.306 ms
+Execution Time: 0.061 ms
+=== R03 run 3 ===
+Index Scan using users_username_key on users  (cost=0.29..8.30 rows=1 width=47) (actual time=0.051..0.052 rows=1 loops=1)
+  Index Cond: ((username)::text = 'karan_singh217'::text)
+  Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=115
+Planning Time: 0.953 ms
+Execution Time: 0.100 ms

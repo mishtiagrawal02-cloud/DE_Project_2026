@@ -1,0 +1,81 @@
+=== R20 run 1 ===
+Limit  (cost=5398.06..5398.08 rows=10 width=16) (actual time=21.481..21.482 rows=10 loops=1)
+  Buffers: shared hit=2419
+  ->  Sort  (cost=5398.06..5418.38 rows=8130 width=16) (actual time=21.480..21.481 rows=10 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=2419
+        ->  HashAggregate  (cost=5141.07..5222.37 rows=8130 width=16) (actual time=21.122..21.341 rows=3239 loops=1)
+              Group Key: c.post_id
+              Batches: 1  Memory Usage: 657kB
+              Buffers: shared hit=2416
+              ->  Hash Join  (cost=1654.65..5100.42 rows=8130 width=8) (actual time=4.263..19.035 rows=12975 loops=1)
+                    Hash Cond: (c.post_id = p.post_id)
+                    Buffers: shared hit=2416
+                    ->  Seq Scan on comments c  (cost=0.00..3052.00 rows=150000 width=8) (actual time=0.003..6.021 rows=150000 loops=1)
+                          Buffers: shared hit=1552
+                    ->  Hash  (cost=1614.00..1614.00 rows=3252 width=8) (actual time=4.251..4.251 rows=3296 loops=1)
+                          Buckets: 4096  Batches: 1  Memory Usage: 161kB
+                          Buffers: shared hit=864
+                          ->  Seq Scan on posts p  (cost=0.00..1614.00 rows=3252 width=8) (actual time=3.827..4.094 rows=3296 loops=1)
+                                Filter: (created_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                                Rows Removed by Filter: 56704
+                                Buffers: shared hit=864
+Planning:
+  Buffers: shared hit=125
+Planning Time: 0.563 ms
+Execution Time: 21.537 ms
+=== R20 run 2 ===
+Limit  (cost=5398.06..5398.08 rows=10 width=16) (actual time=22.492..22.494 rows=10 loops=1)
+  Buffers: shared hit=2419
+  ->  Sort  (cost=5398.06..5418.38 rows=8130 width=16) (actual time=22.491..22.492 rows=10 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=2419
+        ->  HashAggregate  (cost=5141.07..5222.37 rows=8130 width=16) (actual time=22.131..22.345 rows=3239 loops=1)
+              Group Key: c.post_id
+              Batches: 1  Memory Usage: 657kB
+              Buffers: shared hit=2416
+              ->  Hash Join  (cost=1654.65..5100.42 rows=8130 width=8) (actual time=8.092..20.825 rows=12975 loops=1)
+                    Hash Cond: (c.post_id = p.post_id)
+                    Buffers: shared hit=2416
+                    ->  Seq Scan on comments c  (cost=0.00..3052.00 rows=150000 width=8) (actual time=0.003..5.266 rows=150000 loops=1)
+                          Buffers: shared hit=1552
+                    ->  Hash  (cost=1614.00..1614.00 rows=3252 width=8) (actual time=8.076..8.076 rows=3296 loops=1)
+                          Buckets: 4096  Batches: 1  Memory Usage: 161kB
+                          Buffers: shared hit=864
+                          ->  Seq Scan on posts p  (cost=0.00..1614.00 rows=3252 width=8) (actual time=7.346..7.806 rows=3296 loops=1)
+                                Filter: (created_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                                Rows Removed by Filter: 56704
+                                Buffers: shared hit=864
+Planning:
+  Buffers: shared hit=125
+Planning Time: 0.339 ms
+Execution Time: 22.552 ms
+=== R20 run 3 ===
+Limit  (cost=5398.06..5398.08 rows=10 width=16) (actual time=19.811..19.814 rows=10 loops=1)
+  Buffers: shared hit=2419
+  ->  Sort  (cost=5398.06..5418.38 rows=8130 width=16) (actual time=19.810..19.812 rows=10 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=2419
+        ->  HashAggregate  (cost=5141.07..5222.37 rows=8130 width=16) (actual time=19.449..19.655 rows=3239 loops=1)
+              Group Key: c.post_id
+              Batches: 1  Memory Usage: 657kB
+              Buffers: shared hit=2416
+              ->  Hash Join  (cost=1654.65..5100.42 rows=8130 width=8) (actual time=4.995..18.103 rows=12975 loops=1)
+                    Hash Cond: (c.post_id = p.post_id)
+                    Buffers: shared hit=2416
+                    ->  Seq Scan on comments c  (cost=0.00..3052.00 rows=150000 width=8) (actual time=0.004..5.357 rows=150000 loops=1)
+                          Buffers: shared hit=1552
+                    ->  Hash  (cost=1614.00..1614.00 rows=3252 width=8) (actual time=4.984..4.984 rows=3296 loops=1)
+                          Buckets: 4096  Batches: 1  Memory Usage: 161kB
+                          Buffers: shared hit=864
+                          ->  Seq Scan on posts p  (cost=0.00..1614.00 rows=3252 width=8) (actual time=4.561..4.828 rows=3296 loops=1)
+                                Filter: (created_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                                Rows Removed by Filter: 56704
+                                Buffers: shared hit=864
+Planning:
+  Buffers: shared hit=125
+Planning Time: 0.394 ms
+Execution Time: 19.878 ms

@@ -1,0 +1,36 @@
+=== R13 run 1 ===
+Seq Scan on comments c  (cost=3427.00..7229.00 rows=2 width=32) (actual time=53.814..53.815 rows=0 loops=1)
+  Filter: ((NOT (hashed SubPlan 1)) AND (post_id = 59689))
+  Rows Removed by Filter: 150000
+  Buffers: shared hit=3104
+  SubPlan 1
+    ->  Seq Scan on comments r  (cost=0.00..3052.00 rows=150000 width=8) (actual time=0.016..11.502 rows=150000 loops=1)
+          Buffers: shared hit=1552
+Planning:
+  Buffers: shared hit=72
+Planning Time: 0.616 ms
+Execution Time: 54.032 ms
+=== R13 run 2 ===
+Seq Scan on comments c  (cost=3427.00..7229.00 rows=2 width=32) (actual time=42.550..42.553 rows=0 loops=1)
+  Filter: ((NOT (hashed SubPlan 1)) AND (post_id = 59689))
+  Rows Removed by Filter: 150000
+  Buffers: shared hit=3104
+  SubPlan 1
+    ->  Seq Scan on comments r  (cost=0.00..3052.00 rows=150000 width=8) (actual time=0.002..10.757 rows=150000 loops=1)
+          Buffers: shared hit=1552
+Planning:
+  Buffers: shared hit=72
+Planning Time: 0.183 ms
+Execution Time: 42.601 ms
+=== R13 run 3 ===
+Seq Scan on comments c  (cost=3427.00..7229.00 rows=2 width=32) (actual time=38.147..38.149 rows=0 loops=1)
+  Filter: ((NOT (hashed SubPlan 1)) AND (post_id = 59689))
+  Rows Removed by Filter: 150000
+  Buffers: shared hit=3104
+  SubPlan 1
+    ->  Seq Scan on comments r  (cost=0.00..3052.00 rows=150000 width=8) (actual time=0.001..7.899 rows=150000 loops=1)
+          Buffers: shared hit=1552
+Planning:
+  Buffers: shared hit=72
+Planning Time: 0.185 ms
+Execution Time: 38.181 ms

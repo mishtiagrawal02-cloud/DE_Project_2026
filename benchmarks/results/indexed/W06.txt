@@ -1,0 +1,36 @@
+=== W06 run 1 ===
+Update on follows  (cost=0.42..5953.47 rows=0 width=0) (actual time=5.276..5.277 rows=0 loops=1)
+  Buffers: shared hit=1277 read=1 dirtied=2
+  ->  Index Scan using follows_pkey on follows  (cost=0.42..5953.47 rows=1 width=64) (actual time=0.495..4.756 rows=15 loops=1)
+        Index Cond: (followee_id = 338)
+        Filter: ((status)::text = 'PENDING'::text)
+        Rows Removed by Filter: 40
+        Buffers: shared hit=1078
+Planning:
+  Buffers: shared hit=94
+Planning Time: 0.474 ms
+Execution Time: 5.361 ms
+=== W06 run 2 ===
+Update on follows  (cost=0.42..5953.47 rows=0 width=0) (actual time=3.844..3.845 rows=0 loops=1)
+  Buffers: shared hit=1278 dirtied=1
+  ->  Index Scan using follows_pkey on follows  (cost=0.42..5953.47 rows=1 width=64) (actual time=0.302..3.687 rows=15 loops=1)
+        Index Cond: (followee_id = 338)
+        Filter: ((status)::text = 'PENDING'::text)
+        Rows Removed by Filter: 40
+        Buffers: shared hit=1078
+Planning:
+  Buffers: shared hit=94
+Planning Time: 0.202 ms
+Execution Time: 3.882 ms
+=== W06 run 3 ===
+Update on follows  (cost=0.42..5953.47 rows=0 width=0) (actual time=3.674..3.674 rows=0 loops=1)
+  Buffers: shared hit=1280 dirtied=1
+  ->  Index Scan using follows_pkey on follows  (cost=0.42..5953.47 rows=1 width=64) (actual time=0.345..3.381 rows=15 loops=1)
+        Index Cond: (followee_id = 338)
+        Filter: ((status)::text = 'PENDING'::text)
+        Rows Removed by Filter: 40
+        Buffers: shared hit=1078
+Planning:
+  Buffers: shared hit=94
+Planning Time: 0.203 ms
+Execution Time: 3.715 ms

@@ -1,0 +1,51 @@
+=== R13 run 1 ===
+Bitmap Heap Scan on comments c  (cost=3431.32..3442.97 rows=2 width=32) (actual time=20.997..20.998 rows=0 loops=1)
+  Recheck Cond: (post_id = 59689)
+  Filter: (NOT (hashed SubPlan 1))
+  Rows Removed by Filter: 13
+  Heap Blocks: exact=13
+  Buffers: shared hit=1570
+  ->  Bitmap Index Scan on idx_comments_post  (cost=0.00..4.32 rows=3 width=0) (actual time=0.013..0.013 rows=13 loops=1)
+        Index Cond: (post_id = 59689)
+        Buffers: shared hit=5
+  SubPlan 1
+    ->  Seq Scan on comments r  (cost=0.00..3052.00 rows=150000 width=8) (actual time=0.054..8.991 rows=150000 loops=1)
+          Buffers: shared hit=1552
+Planning:
+  Buffers: shared hit=101
+Planning Time: 0.661 ms
+Execution Time: 21.064 ms
+=== R13 run 2 ===
+Bitmap Heap Scan on comments c  (cost=3431.32..3442.97 rows=2 width=32) (actual time=17.474..17.475 rows=0 loops=1)
+  Recheck Cond: (post_id = 59689)
+  Filter: (NOT (hashed SubPlan 1))
+  Rows Removed by Filter: 13
+  Heap Blocks: exact=13
+  Buffers: shared hit=1570
+  ->  Bitmap Index Scan on idx_comments_post  (cost=0.00..4.32 rows=3 width=0) (actual time=0.005..0.005 rows=13 loops=1)
+        Index Cond: (post_id = 59689)
+        Buffers: shared hit=5
+  SubPlan 1
+    ->  Seq Scan on comments r  (cost=0.00..3052.00 rows=150000 width=8) (actual time=0.003..7.521 rows=150000 loops=1)
+          Buffers: shared hit=1552
+Planning:
+  Buffers: shared hit=101
+Planning Time: 0.235 ms
+Execution Time: 17.509 ms
+=== R13 run 3 ===
+Bitmap Heap Scan on comments c  (cost=3431.32..3442.97 rows=2 width=32) (actual time=17.499..17.500 rows=0 loops=1)
+  Recheck Cond: (post_id = 59689)
+  Filter: (NOT (hashed SubPlan 1))
+  Rows Removed by Filter: 13
+  Heap Blocks: exact=13
+  Buffers: shared hit=1570
+  ->  Bitmap Index Scan on idx_comments_post  (cost=0.00..4.32 rows=3 width=0) (actual time=0.006..0.006 rows=13 loops=1)
+        Index Cond: (post_id = 59689)
+        Buffers: shared hit=5
+  SubPlan 1
+    ->  Seq Scan on comments r  (cost=0.00..3052.00 rows=150000 width=8) (actual time=0.003..7.696 rows=150000 loops=1)
+          Buffers: shared hit=1552
+Planning:
+  Buffers: shared hit=101
+Planning Time: 0.228 ms
+Execution Time: 17.533 ms
